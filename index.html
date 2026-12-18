@@ -1570,11 +1570,12 @@ $('#cgrid').onclick=async e=>{const b=e.target.closest('[data-ca]');if(!b)return
   if(a==='rm'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Quitar? Pulsa otra vez';return}CMD=CMD.filter(x=>x.cid!==cid);cmSaveDraft();community();toast('Quitado del borrador')}};
 /* enviar un ejercicio propio a la comunidad */
 const slug=t=>String(t||'ejercicio').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'ejercicio';
-function dlFile(name,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+async function dlFile(name,data){if(window.claude){const d=await claude.use('downloads').catch(()=>null);if(!d){toast('Aquí no se pueden descargar archivos: usa la web de Míster');return false}try{await d.save({filename:name,data});return true}catch{toast('Descarga cancelada');return false}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true}
 async function cmSend(ex){const c=clone(ex);['id','cmId','libId'].forEach(k=>delete c[k]);const name=`mister-${slug(ex.name)}.json`,data=JSON.stringify({app:'mister',tipo:'ejercicio',v:1,autor:T.equipo||'',ejercicio:c});
   const text=`Propuesta para la comunidad de Míster: «${ex.name}». Ábrelo en Míster › Biblioteca › Comunidad › Importar.`;
   try{const f=new File([data],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Ejercicio para Míster',text});toast('¡Gracias por compartirlo!');return}}catch(e){if(e&&e.name==='AbortError')return}
-  dlFile(name,data);toast('Archivo descargado: mándalo por WhatsApp o correo al administrador de Míster')}
+  if(await dlFile(name,data))toast('Archivo descargado: mándalo por WhatsApp o correo al administrador de Míster')}
 /* modo administrador: importar lo recibido y publicar comunidad.json */
 function cmAdmin(){if(!ADMIN){H('#cm-admin').h='';return}
   if(!CMD){H('#cm-admin').h=`<div class="card cmadm"><h3>Modo administrador</h3><p class="mut" style="margin:4px 0 0">Prepara la próxima versión de la comunidad: importa ejercicios recibidos, elige sus categorías y publícala.</p><div class="row"><button type="button" class="pri" data-cx="start">Empezar a editar</button><button type="button" class="ghost" data-cx="off">Salir del modo administrador</button></div></div>`;return}
@@ -1589,7 +1590,7 @@ $('#cm-admin').addEventListener('click',e=>{const b=e.target.closest('[data-cx]'
   if(a==='off'){ADMIN=false;try{localStorage.removeItem('mister.admin')}catch{}community()}
   if(a==='imp')$('#cm-file').click();
   if(a==='reset'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Pulsa otra vez';return}CMD=clone(CM);cmSaveDraft();community()}
-  if(a==='dl'){dlFile('comunidad.json',JSON.stringify({app:'mister',tipo:'comunidad',actualizado:today(),ejercicios:CMD},null,1));toast('Descargado. Súbelo a GitHub para publicarlo')}});
+  if(a==='dl'){dlFile('comunidad.json',JSON.stringify({app:'mister',tipo:'comunidad',actualizado:today(),ejercicios:CMD},null,1)).then(ok=>ok&&toast('Descargado. Súbelo a GitHub para publicarlo'))}});
 $('#cm-admin').addEventListener('change',async e=>{
   if(e.target.id==='cm-mine'){const x=EX.find(y=>y.id===e.target.value);if(!x)return;const c=clone(x);['id','cmId','libId','created','updated'].forEach(k=>delete c[k]);CMD.unshift(cmNorm({...c,cid:'c'+newId(),cats:[],by:'Míster',added:today()}));cmSaveDraft();community();toast(`«${x.name}» añadido al borrador`);return}
   if(e.target.id!=='cm-file')return;let n=0;
