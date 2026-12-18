@@ -573,12 +573,35 @@ body.pzfull{overflow:hidden}
   .pzact{margin-left:0}.pzact .pri span{display:none}.pzact .pri{padding:0 12px}.pzw.full .pzact .pri span{display:inline}}
 
 /* bienvenida */
-.welc{display:flex;align-items:center;gap:14px;padding:12px 12px 12px 14px;margin-bottom:22px;border:1px solid var(--line);border-radius:var(--r3);background:radial-gradient(120% 160% at 0 0,var(--redbg),transparent 55%),var(--card);box-shadow:var(--e1);animation:paneIn var(--t3) var(--ease)}
-.welc .logo{width:40px;height:40px;filter:drop-shadow(0 2px 5px rgb(0 0 0/.18))}.welc .logo svg{width:100%;height:100%;display:block}
-.welc .wt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.welc .wt b{font-size:15.5px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}.welc .wt span{font-size:13.5px;color:var(--mut);line-height:1.4}.welc .wt span b{font-size:inherit;font-weight:600}
-.welc .wl{display:flex;gap:6px;flex:none}.welc .wl button{min-height:34px;padding:0 13px;font-size:13px;border-radius:999px}
-@media(max-width:699px){.welc{flex-wrap:wrap;gap:10px 12px;align-items:flex-start}.welc .logo{width:34px;height:34px}.welc .wl{width:100%;overflow-x:auto;scrollbar-width:none}.welc .wl::-webkit-scrollbar{display:none}.welc .wl button{flex:none}}
+.welc{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:18px;padding:18px 18px 18px 20px;margin-bottom:24px;border:1px solid var(--line);border-radius:var(--r3);background:var(--card);box-shadow:var(--e1);animation:wCard .6s var(--ease) both}
+.wbg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.wbg i{position:absolute;border-radius:50%;filter:blur(28px);opacity:.8}
+.wbg i:nth-child(1){width:240px;height:160px;left:-60px;top:-70px;background:radial-gradient(closest-side,rgb(229 56 59/.32),transparent);animation:wBlob1 11s ease-in-out infinite alternate}
+.wbg i:nth-child(2){width:260px;height:150px;left:34%;bottom:-90px;background:radial-gradient(closest-side,rgb(255 150 90/.26),transparent);animation:wBlob2 14s ease-in-out infinite alternate}
+.wpitch{position:absolute;right:0;top:0;height:100%;width:min(52%,420px);fill:none;stroke:var(--ink);stroke-opacity:.1;stroke-width:1.1;-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%)}
+.wpitch *{stroke-dasharray:1;stroke-dashoffset:1;animation:wDraw 1.6s var(--ease) .4s forwards}
+.wlogo{width:58px;height:58px;flex:none;filter:drop-shadow(0 4px 10px rgb(0 0 0/.22));animation:wLogo .7s var(--spring) .05s both}
+.wlogo svg{width:100%;height:100%;display:block;overflow:visible}
+.wl-orb{stroke-dasharray:100;stroke-dashoffset:100;animation:wDraw 1.1s var(--ease) .3s forwards}
+.wl-m{transform-box:fill-box;transform-origin:center;animation:wIn .6s var(--ease) .2s both}
+.welc .wt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.wtt{font-size:clamp(18px,1.6vw,21px);font-weight:650;letter-spacing:-.015em;color:var(--ink)}
+.wtt span{display:inline-block;animation:wIn .7s var(--ease) both;animation-delay:var(--d)}
+.wtt .wm{background:linear-gradient(90deg,var(--red) 0%,#ff8a5c 25%,var(--red) 50%,var(--red) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wIn .7s var(--ease) both,wShine 3.5s linear 1.2s infinite;animation-delay:var(--d),1.2s}
+.wsub{font-size:14px;color:var(--mut);line-height:1.4;animation:wIn .7s var(--ease) .6s both}.wsub b{font-weight:600;color:var(--ink)}
+.welc .wl{display:flex;gap:6px;flex:none}
+.welc .wl button{min-height:36px;padding:0 15px;font-size:13.5px;border-radius:999px;background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(6px);animation:wPop .55s var(--spring) both;animation-delay:calc(.75s + var(--i)*.09s);transition:transform var(--t1) var(--ease),box-shadow var(--t1) var(--ease),border-color var(--t1)}
+.welc .wl button:hover{transform:translateY(-2px);box-shadow:var(--e2);border-color:var(--line3)}
+@keyframes wCard{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes wIn{from{opacity:0;transform:translateY(9px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes wPop{from{opacity:0;transform:translateY(8px) scale(.88)}to{opacity:1;transform:none}}
+@keyframes wLogo{from{opacity:0;transform:scale(.55) rotate(-14deg)}to{opacity:1;transform:none}}
+@keyframes wDraw{to{stroke-dashoffset:0}}
+@keyframes wShine{to{background-position:-200% 0}}
+@keyframes wBlob1{to{transform:translate(90px,30px) scale(1.25)}}
+@keyframes wBlob2{to{transform:translate(-80px,-20px) scale(.85)}}
+@media(max-width:699px){.welc{flex-wrap:wrap;gap:10px 12px;align-items:flex-start}.wlogo{width:44px;height:44px}.welc .wl{width:100%;overflow-x:auto;scrollbar-width:none}.welc .wl::-webkit-scrollbar{display:none}.welc .wl button{flex:none}.wpitch{width:70%}}
+@media(prefers-reduced-motion:reduce){.welc,.welc *{animation:none!important}.wpitch *,.wl-orb{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -601,9 +624,15 @@ body.pzfull{overflow:hidden}
 
 <section class="pane" id="p-hoy">
   <div class="welc" id="welc">
-    <div class="logo" aria-hidden="true"></div>
-    <div class="wt"><b>Bienvenido a Míster</b><span id="welc-t">Tu cuaderno de entrenador: entrenamientos, partidos, minutos y pizarra, todo en un sitio.</span></div>
-    <div class="wl" aria-label="Accesos rápidos"><button type="button" data-go="cal">Calendario</button><button type="button" data-go="ali">Partidos</button><button type="button" data-go="piz">Pizarra</button></div>
+    <div class="wbg" aria-hidden="true"><i></i><i></i><svg class="wpitch" viewBox="0 0 240 100" preserveAspectRatio="xMaxYMid slice"><path pathLength="1" d="M120 -2V102"/><circle pathLength="1" cx="120" cy="50" r="24"/><path pathLength="1" d="M242 20H206V80H242"/><path pathLength="1" d="M242 36H226V64H242"/></svg></div>
+    <div class="wlogo" aria-hidden="true"><svg viewBox="0 0 512 512"><defs><linearGradient id="lgw1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0d0d10"/></linearGradient><linearGradient id="lgw2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a63"/><stop offset="1" stop-color="#c41f2a"/></linearGradient></defs>
+      <rect class="wl-bg" width="512" height="512" rx="112" fill="url(#lgw1)"/>
+      <path class="wl-orb" d="M426.1 172.8A196 86 -22 1 1 85.9 351.2A196 86 -22 1 1 426.1 172.8" pathLength="100" fill="none" stroke="url(#lgw2)" stroke-width="7"/>
+      <path class="wl-m" d="M140 356V156h50l66 92 66-92h50v200h-52V246l-64 88-64-88v110z" fill="#fff"/>
+      <g class="wl-ball"><g><circle r="30" fill="#fff"/><polygon points="0.00,-19.80 -11.46,-27.72 -5.08,-29.57 5.08,-29.57 11.46,-27.72" fill="#0d0d10"/><polygon points="18.83,-6.12 22.83,-19.47 26.55,-13.97 29.69,-4.30 29.91,2.33" fill="#0d0d10"/><polygon points="11.64,16.02 25.57,15.69 21.49,20.93 13.27,26.91 7.02,29.17" fill="#0d0d10"/><polygon points="-11.64,16.02 -7.02,29.17 -13.27,26.91 -21.49,20.93 -25.57,15.69" fill="#0d0d10"/><polygon points="-18.83,-6.12 -29.91,2.33 -29.69,-4.30 -26.55,-13.97 -22.83,-19.47" fill="#0d0d10"/><polygon points="0.00,-10.80 10.27,-3.34 6.35,8.74 -6.35,8.74 -10.27,-3.34" fill="#0d0d10"/><path d="M0.00 -10.80L0.00 -19.80M10.27 -3.34L18.83 -6.12M6.35 8.74L11.64 16.02M-6.35 8.74L-11.64 16.02M-10.27 -3.34L-18.83 -6.12" stroke="#0d0d10" stroke-width="1.6" fill="none"/><circle r="30" fill="none" stroke="#0d0d10" stroke-width="2.2"/><animateTransform attributeName="transform" type="rotate" values="0;0;540;540" keyTimes="0;.07;.25;1" dur="9s" repeatCount="indefinite"/></g><animateMotion path="M426.1 172.8A196 86 -22 1 1 85.9 351.2A196 86 -22 1 1 426.1 172.8" dur="9s" repeatCount="indefinite" calcMode="spline" keyPoints="0;0;1;1" keyTimes="0;.07;.25;1" keySplines="0 0 1 1;.5 0 .2 1;0 0 1 1"/></g>
+    </svg></div>
+    <div class="wt"><b class="wtt"><span style="--d:.25s">Bienvenido</span> <span style="--d:.36s">a</span> <span class="wm" style="--d:.47s">Míster</span></b><span class="wsub" id="welc-t">Tu cuaderno de entrenador: entrenamientos, partidos, minutos y pizarra, todo en un sitio.</span></div>
+    <div class="wl" aria-label="Accesos rápidos"><button type="button" data-go="cal" style="--i:0">Calendario</button><button type="button" data-go="ali" style="--i:1">Partidos</button><button type="button" data-go="piz" style="--i:2">Pizarra</button></div>
   </div>
   <header class="hello">
     <p class="eyebrow" id="hdate"></p>
@@ -961,7 +990,7 @@ const sesSorted=()=>[...SES].sort((a,b)=>b.date.localeCompare(a.date)||(b.create
 /* tabs */
 function tab(t){if(!TITLES[t])t='hoy';const ch=S.tab!==t;S.tab=t;$$('.side [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));$('#ptitle').textContent=TITLES[t];if(ch)scrollTo({top:0});snap();glideSoon();if(t==='piz')pzShow()}
 $$('.side [data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-$('#welc .logo').innerHTML=$('.brand .logo').innerHTML.replace(/id="(lg\w+)"/g,'id="$1w"').replace(/url\(#(lg\w+)\)/g,'url(#$1w)');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){$$('#welc animateMotion,#welc animateTransform').forEach(a=>a.remove());$('#welc .wl-ball').setAttribute('transform','translate(426.1 172.8)')}
 $('#welc .wl').onclick=e=>{const b=e.target.closest('[data-go]');if(b)tab(b.dataset.go)};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)tab(g.dataset.go)});
 
