@@ -396,6 +396,7 @@ label{font-weight:550}
 .hello h2{font-size:clamp(28px,3.4vw,40px);font-weight:650;letter-spacing:-.035em;line-height:1.05}
 .lede{font-size:16px;line-height:1.5;color:var(--ink2);margin:10px 0 0;max-width:68ch}.lede b{color:var(--ink);font-weight:600}
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+.b-top{grid-column:span 12;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
 .b-hero{grid-column:span 8}
 .b-col{grid-column:span 4;display:grid;gap:16px}
 @media(min-width:1181px) and (min-height:760px){.b-col{position:sticky;top:72px}}
@@ -501,7 +502,7 @@ section.pane.on{animation:paneIn var(--t2) var(--ease)}
   .top{padding:0 12px;gap:6px}
   #tsub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .content{padding:18px 16px 40px}}
-@media(max-width:760px){.bento{grid-template-columns:minmax(0,1fr);gap:12px}.bento>*{grid-column:auto!important}.b-col{grid-template-columns:minmax(0,1fr);gap:12px}
+@media(max-width:760px){.bento{grid-template-columns:minmax(0,1fr);gap:12px}.bento>*,.b-top>*{grid-column:auto!important}.b-top{grid-template-columns:minmax(0,1fr);gap:12px}.b-col{grid-template-columns:minmax(0,1fr);gap:12px}
   .train{padding:16px}.cta{margin:14px -16px -16px;padding:12px 16px}.cta{flex-wrap:nowrap}.cta .big{flex:1;white-space:nowrap;padding:0 14px}#plansave{width:50px;min-height:50px;padding:0;justify-content:center;flex:none}#plansave span{display:none}.train .ch{flex-wrap:nowrap}.train .ch .pill:not(.live){display:none}.secrow small{display:none}
   .kpi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpi>div{padding:14px 16px}.kpi>div:nth-child(3){border-left:0}.kpi>div:nth-child(n+3){border-top:1px solid var(--line)}
   .hello h2{font-size:28px}.lede{font-size:15px}.demo{font-size:13px}}
@@ -534,6 +535,7 @@ section.pane.on{animation:paneIn var(--t2) var(--ease)}
   </header>
 
   <div class="bento">
+  <div class="b-top">
   <div class="card train b-hero">
     <div class="ch"><h3>Entrenamiento de hoy</h3><div class="row tight"><span class="pill" id="phase"></span><div class="more"><button type="button" class="icon" id="tmore" aria-label="Más opciones" aria-expanded="false" aria-haspopup="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button><div class="menu" id="tmenu" role="menu" hidden><button type="button" role="menuitem" id="toai">Pedir ideas al ayudante IA</button><button type="button" role="menuitem" class="danger" id="clear">Vaciar entrenamiento</button></div></div></div></div>
     <div class="steps" id="steps"><span data-s="plan">Preparar</span><span data-s="live">Entrenar</span><span data-s="rev">Valorar</span></div>
@@ -575,6 +577,7 @@ section.pane.on{animation:paneIn var(--t2) var(--ease)}
     <div class="card nm" id="c-next"></div>
     <div class="card wk" id="c-week"></div>
     <div class="card ls" id="c-last"></div>
+  </div>
   </div>
 
   <div class="card kpi b-kpi" id="kpis">
