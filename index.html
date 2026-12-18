@@ -602,9 +602,95 @@ body.pzfull{overflow:hidden}
 @keyframes wBlob2{to{transform:translate(-80px,-20px) scale(.85)}}
 @media(max-width:699px){.welc{flex-wrap:wrap;gap:10px 12px;align-items:flex-start}.wlogo{width:44px;height:44px}.welc .wl{width:100%;overflow-x:auto;scrollbar-width:none}.welc .wl::-webkit-scrollbar{display:none}.welc .wl button{flex:none}.wpitch{width:70%}}
 @media(prefers-reduced-motion:reduce){.welc,.welc *{animation:none!important}.wpitch *,.wl-orb{stroke-dashoffset:0}}
+
+/* intro */
+.splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit}
+.sp-half{position:absolute;left:0;right:0;height:50.5%;background:radial-gradient(120% 90% at 50% 100%,#1c1c21,#0b0b0d 70%);overflow:hidden}
+.sp-top{top:0}.sp-bot{bottom:0;background:radial-gradient(120% 90% at 50% 0,#1c1c21,#0b0b0d 70%)}
+.sp-half svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-opacity:.09;stroke-width:1.4}
+.sp-half svg *{stroke-dasharray:1;stroke-dashoffset:1}.sp-half .sp-dot{fill:#fff;fill-opacity:.25;stroke:none;opacity:0}
+.sp-line{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,#ff5a63 30%,#fff 50%,#ff5a63 70%,transparent);transform:scaleX(0);opacity:0}
+.sp-c{position:relative;display:grid;place-items:center}
+.sp-txt{position:absolute;left:50%;top:calc(100% + 22px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;white-space:nowrap}
+.sp-logo{width:clamp(104px,22vmin,140px);height:auto;overflow:visible;position:relative;z-index:1}
+.sp-glow{position:absolute;left:50%;top:50%;width:min(340px,78vmin);height:min(340px,78vmin);translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgb(229 56 59/.38),transparent);opacity:0}
+.sp-wave{position:absolute;left:50%;top:50%;width:160px;height:160px;margin:-80px 0 0 -80px;border-radius:50%;border:2px solid #ff5a63;opacity:0}
+.sp-bg,.sp-m,.sp-mo,.sp-orb,.sp-ball,.sp-word span,.sp-tag,.sp-skip{opacity:0}
+.sp-bg{transform-box:fill-box;transform-origin:center}
+.sp-orb{stroke-dasharray:100;stroke-dashoffset:100}
+.sp-mo{stroke-dasharray:100;stroke-dashoffset:100}
+.sp-word{display:flex;font-size:clamp(30px,7vmin,44px);font-weight:750;letter-spacing:-.03em;line-height:1}
+.sp-word span{display:inline-block}
+.sp-tag{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#a1a1aa;margin-right:-.32em}
+.sp-skip{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:12px;color:#71717a;letter-spacing:.04em}
+.go .sp-half svg *{animation:spDraw 1.1s cubic-bezier(.6,0,.2,1) forwards}.go .sp-bot svg *{animation-delay:.08s}
+.go .sp-half .sp-dot{animation:spFade .4s ease .5s forwards}
+.go .sp-glow{animation:spGlow 2.2s ease .2s forwards}
+.go .sp-bg{animation:spPop .6s cubic-bezier(.34,1.45,.5,1) .1s forwards}
+.go .sp-mo{animation:spDrawO .7s cubic-bezier(.6,0,.2,1) .32s forwards,spOut .3s ease 1.05s forwards}
+.go .sp-m{animation:spFade .35s ease .9s forwards}
+.go .sp-orb{animation:spOrb 1.2s cubic-bezier(.5,0,.2,1) .55s forwards}
+.go .sp-ball{animation:spFade .2s ease .5s forwards}
+.go .sp-logo{animation:spKick .45s cubic-bezier(.34,1.6,.5,1) 1.72s}
+.go .sp-wave{animation:spWave .8s cubic-bezier(.2,.8,.2,1) 1.74s}
+.go .sp-word span{animation:spLetter .55s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(1.05s + var(--i)*.055s)}
+.go .sp-tag{animation:spTag .8s cubic-bezier(.2,.8,.2,1) 1.45s forwards}
+.go .sp-skip{animation:spFade .5s ease 1.2s forwards}
+.splash.out{pointer-events:none}
+.out .sp-c{animation:spLeave .45s cubic-bezier(.6,0,.4,1) forwards}
+.out .sp-skip{opacity:0!important;transition:opacity .2s}
+.out .sp-line{animation:spLine .5s cubic-bezier(.2,.8,.2,1) forwards}
+.out .sp-top{animation:spUp .6s cubic-bezier(.7,0,.3,1) .12s forwards}
+.out .sp-bot{animation:spDown .6s cubic-bezier(.7,0,.3,1) .12s forwards}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+@keyframes spFade{to{opacity:1}}
+@keyframes spDrawO{0%{opacity:1;stroke-dashoffset:100}100%{opacity:1;stroke-dashoffset:0}}
+@keyframes spOut{from{opacity:1}to{opacity:0}}
+@keyframes spOrb{0%{opacity:1;stroke-dashoffset:100}100%{opacity:1;stroke-dashoffset:0}}
+@keyframes spPop{0%{opacity:0;transform:scale(.3) rotate(-25deg)}100%{opacity:1;transform:none}}
+@keyframes spKick{40%{transform:scale(1.08)}100%{transform:none}}
+@keyframes spWave{0%{opacity:.8;transform:scale(.7)}100%{opacity:0;transform:scale(2.6)}}
+@keyframes spGlow{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.05)}100%{opacity:.75;transform:scale(1)}}
+@keyframes spLetter{0%{opacity:0;transform:translateY(18px) rotate(8deg);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes spTag{0%{opacity:0;letter-spacing:.6em}100%{opacity:1;letter-spacing:.32em}}
+@keyframes spLeave{to{opacity:0;transform:scale(1.12);filter:blur(4px)}}
+@keyframes spLine{0%{opacity:0;transform:scaleX(0)}40%{opacity:1}100%{opacity:0;transform:scaleX(1)}}
+@keyframes spUp{to{transform:translateY(-101%)}}
+@keyframes spDown{to{transform:translateY(101%)}}
+.sp-half .cc-l{display:none}@media(orientation:portrait){.sp-half .cc-s{display:none}.sp-half .cc-l{display:inline}}
+body.booting{overflow:hidden}
+body.booting .app *{animation-play-state:paused!important}
+.wpre .wl-ball{opacity:0}
 </style>
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="sp-half sp-top"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice"><path pathLength="1" d="M-20 400H420"/><circle class="cc-s" pathLength="1" cx="200" cy="400" r="78"/><circle class="cc-l" pathLength="1" cx="200" cy="400" r="150"/><path pathLength="1" d="M90 -10V60H310V-10"/></svg></div>
+  <div class="sp-half sp-bot"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMin slice"><path pathLength="1" d="M420 0H-20"/><circle class="cc-s" pathLength="1" cx="200" cy="0" r="78"/><circle class="cc-l" pathLength="1" cx="200" cy="0" r="150"/><circle cx="200" cy="0" r="3" class="sp-dot"/><path pathLength="1" d="M90 410V340H310V410"/></svg></div>
+  <i class="sp-line"></i>
+  <div class="sp-c">
+    <div class="sp-glow"></div><div class="sp-wave"></div>
+    <svg class="sp-logo" viewBox="0 0 512 512"><defs><linearGradient id="spg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0d0d10"/></linearGradient><linearGradient id="spg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a63"/><stop offset="1" stop-color="#c41f2a"/></linearGradient></defs>
+      <rect class="sp-bg" width="512" height="512" rx="112" fill="url(#spg1)" stroke="#ffffff1f" stroke-width="3"/>
+      <path class="sp-orb" d="M426.1 172.8A196 86 -22 1 1 85.9 351.2A196 86 -22 1 1 426.1 172.8" pathLength="100" fill="none" stroke="url(#spg2)" stroke-width="8" stroke-linecap="round"/>
+      <path class="sp-mo" d="M140 356V156h50l66 92 66-92h50v200h-52V246l-64 88-64-88v110z" pathLength="100" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+      <path class="sp-m" d="M140 356V156h50l66 92 66-92h50v200h-52V246l-64 88-64-88v110z" fill="#fff"/>
+      <g class="sp-ball"><g><circle r="30" fill="#fff"/><polygon points="0.00,-19.80 -11.46,-27.72 -5.08,-29.57 5.08,-29.57 11.46,-27.72" fill="#0d0d10"/><polygon points="18.83,-6.12 22.83,-19.47 26.55,-13.97 29.69,-4.30 29.91,2.33" fill="#0d0d10"/><polygon points="11.64,16.02 25.57,15.69 21.49,20.93 13.27,26.91 7.02,29.17" fill="#0d0d10"/><polygon points="-11.64,16.02 -7.02,29.17 -13.27,26.91 -21.49,20.93 -25.57,15.69" fill="#0d0d10"/><polygon points="-18.83,-6.12 -29.91,2.33 -29.69,-4.30 -26.55,-13.97 -22.83,-19.47" fill="#0d0d10"/><polygon points="0.00,-10.80 10.27,-3.34 6.35,8.74 -6.35,8.74 -10.27,-3.34" fill="#0d0d10"/><path d="M0.00 -10.80L0.00 -19.80M10.27 -3.34L18.83 -6.12M6.35 8.74L11.64 16.02M-6.35 8.74L-11.64 16.02M-10.27 -3.34L-18.83 -6.12" stroke="#0d0d10" stroke-width="1.6" fill="none"/><circle r="30" fill="none" stroke="#0d0d10" stroke-width="2.2"/><animateTransform attributeName="transform" type="rotate" values="0;0;1800" keyTimes="0;.31;1" calcMode="spline" keySplines="0 0 1 1;.5 0 .2 1" dur="1.75s" begin="indefinite" fill="freeze"/></g><animateMotion path="M426.1 172.8A196 86 -22 1 1 85.9 351.2A196 86 -22 1 1 426.1 172.8" dur="1.75s" begin="indefinite" fill="freeze" calcMode="spline" keyPoints="0;0;1" keyTimes="0;.31;1" keySplines="0 0 1 1;.5 0 .2 1"/></g>
+    </svg>
+    <div class="sp-txt"><div class="sp-word"><span style="--i:0">M</span><span style="--i:1">í</span><span style="--i:2">s</span><span style="--i:3">t</span><span style="--i:4">e</span><span style="--i:5">r</span></div>
+    <div class="sp-tag">Tu cuaderno de entrenador</div></div>
+  </div>
+  <span class="sp-skip">Toca para entrar</span>
+</div>
+<script>(function(){var sp=document.getElementById('splash'),b=document.body,done=false;
+  function fin(){if(done)return;done=true;window.__splashDone=true;b.classList.remove('booting');if(sp.parentNode)sp.parentNode.removeChild(sp);try{dispatchEvent(new Event('mister:ready'))}catch(e){}}
+  function out(){if(sp.classList.contains('out'))return;sp.classList.add('out');b.classList.remove('booting');try{dispatchEvent(new Event('mister:ready'))}catch(e){};window.__splashDone=true;setTimeout(fin,650)}
+  if(navigator.webdriver||matchMedia('(prefers-reduced-motion: reduce)').matches){fin();return}
+  b.classList.add('booting');
+  requestAnimationFrame(function(){sp.classList.add('go');var a=sp.querySelectorAll('[begin="indefinite"]');for(var i=0;i<a.length;i++)try{a[i].beginElement()}catch(e){}
+    setTimeout(out,2600)});
+  sp.addEventListener('pointerdown',out);addEventListener('keydown',function(e){if(!done&&(e.key==='Escape'||e.key==='Enter'||e.key===' '))out()});
+  setTimeout(fin,6000)})();</script>
 <div class="app">
 <aside class="side" id="side">
   <div class="brand"><div class="logo"><svg aria-hidden="true" viewBox="0 0 512 512"><defs><linearGradient id="lgc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0d0d10"/></linearGradient><linearGradient id="lgcr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a63"/><stop offset="1" stop-color="#c41f2a"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lgc)"/>
@@ -623,13 +709,13 @@ body.pzfull{overflow:hidden}
 <div class="demo" id="demo" hidden><span class="dt"><i></i><span><b>Equipo de ejemplo.</b> Así se ve Míster con una temporada en marcha. Nada de esto se guarda.</span></span><button type="button" class="pri" id="demo-off">Empezar con mi equipo</button></div>
 
 <section class="pane" id="p-hoy">
-  <div class="welc" id="welc">
+  <div class="welc wpre" id="welc">
     <div class="wbg" aria-hidden="true"><i></i><i></i><svg class="wpitch" viewBox="0 0 240 100" preserveAspectRatio="xMaxYMid slice"><path pathLength="1" d="M120 -2V102"/><circle pathLength="1" cx="120" cy="50" r="24"/><path pathLength="1" d="M242 20H206V80H242"/><path pathLength="1" d="M242 36H226V64H242"/></svg></div>
     <div class="wlogo" aria-hidden="true"><svg viewBox="0 0 512 512"><defs><linearGradient id="lgw1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0d0d10"/></linearGradient><linearGradient id="lgw2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a63"/><stop offset="1" stop-color="#c41f2a"/></linearGradient></defs>
       <rect class="wl-bg" width="512" height="512" rx="112" fill="url(#lgw1)"/>
       <path class="wl-orb" d="M426.1 172.8A196 86 -22 1 1 85.9 351.2A196 86 -22 1 1 426.1 172.8" pathLength="100" fill="none" stroke="url(#lgw2)" stroke-width="7"/>
       <path class="wl-m" d="M140 356V156h50l66 92 66-92h50v200h-52V246l-64 88-64-88v110z" fill="#fff"/>
-      <g class="wl-ball"><g><circle r="30" fill="#fff"/><polygon points="0.00,-19.80 -11.46,-27.72 -5.08,-29.57 5.08,-29.57 11.46,-27.72" fill="#0d0d10"/><polygon points="18.83,-6.12 22.83,-19.47 26.55,-13.97 29.69,-4.30 29.91,2.33" fill="#0d0d10"/><polygon points="11.64,16.02 25.57,15.69 21.49,20.93 13.27,26.91 7.02,29.17" fill="#0d0d10"/><polygon points="-11.64,16.02 -7.02,29.17 -13.27,26.91 -21.49,20.93 -25.57,15.69" fill="#0d0d10"/><polygon points="-18.83,-6.12 -29.91,2.33 -29.69,-4.30 -26.55,-13.97 -22.83,-19.47" fill="#0d0d10"/><polygon points="0.00,-10.80 10.27,-3.34 6.35,8.74 -6.35,8.74 -10.27,-3.34" fill="#0d0d10"/><path d="M0.00 -10.80L0.00 -19.80M10.27 -3.34L18.83 -6.12M6.35 8.74L11.64 16.02M-6.35 8.74L-11.64 16.02M-10.27 -3.34L-18.83 -6.12" stroke="#0d0d10" stroke-width="1.6" fill="none"/><circle r="30" fill="none" stroke="#0d0d10" stroke-width="2.2"/><animateTransform attributeName="transform" type="rotate" values="0;0;540;540" keyTimes="0;.07;.25;1" dur="9s" repeatCount="indefinite"/></g><animateMotion path="M426.1 172.8A196 86 -22 1 1 85.9 351.2A196 86 -22 1 1 426.1 172.8" dur="9s" repeatCount="indefinite" calcMode="spline" keyPoints="0;0;1;1" keyTimes="0;.07;.25;1" keySplines="0 0 1 1;.5 0 .2 1;0 0 1 1"/></g>
+      <g class="wl-ball"><g><circle r="30" fill="#fff"/><polygon points="0.00,-19.80 -11.46,-27.72 -5.08,-29.57 5.08,-29.57 11.46,-27.72" fill="#0d0d10"/><polygon points="18.83,-6.12 22.83,-19.47 26.55,-13.97 29.69,-4.30 29.91,2.33" fill="#0d0d10"/><polygon points="11.64,16.02 25.57,15.69 21.49,20.93 13.27,26.91 7.02,29.17" fill="#0d0d10"/><polygon points="-11.64,16.02 -7.02,29.17 -13.27,26.91 -21.49,20.93 -25.57,15.69" fill="#0d0d10"/><polygon points="-18.83,-6.12 -29.91,2.33 -29.69,-4.30 -26.55,-13.97 -22.83,-19.47" fill="#0d0d10"/><polygon points="0.00,-10.80 10.27,-3.34 6.35,8.74 -6.35,8.74 -10.27,-3.34" fill="#0d0d10"/><path d="M0.00 -10.80L0.00 -19.80M10.27 -3.34L18.83 -6.12M6.35 8.74L11.64 16.02M-6.35 8.74L-11.64 16.02M-10.27 -3.34L-18.83 -6.12" stroke="#0d0d10" stroke-width="1.6" fill="none"/><circle r="30" fill="none" stroke="#0d0d10" stroke-width="2.2"/><animateTransform id="wr1" attributeName="transform" type="rotate" values="0;0;1440" keyTimes="0;.2;1" calcMode="spline" keySplines="0 0 1 1;.3 .6 .6 .893" dur="2s" begin="indefinite" fill="freeze"/><animateTransform attributeName="transform" type="rotate" from="0" to="1800" dur="6s" begin="wr1.end" repeatCount="indefinite"/></g><animateMotion id="wo1" path="M426.1 172.8A196 86 -22 1 1 85.9 351.2A196 86 -22 1 1 426.1 172.8" dur="2s" begin="indefinite" fill="freeze" calcMode="spline" keyPoints="0;0;1" keyTimes="0;.2;1" keySplines="0 0 1 1;.3 .6 .6 .893"/><animateMotion path="M426.1 172.8A196 86 -22 1 1 85.9 351.2A196 86 -22 1 1 426.1 172.8" dur="6s" begin="wo1.end" repeatCount="indefinite"/></g>
     </svg></div>
     <div class="wt"><b class="wtt"><span style="--d:.25s">Bienvenido</span> <span style="--d:.36s">a</span> <span class="wm" style="--d:.47s">Míster</span></b><span class="wsub" id="welc-t">Tu cuaderno de entrenador: entrenamientos, partidos, minutos y pizarra, todo en un sitio.</span></div>
     <div class="wl" aria-label="Accesos rápidos"><button type="button" data-go="cal" style="--i:0">Calendario</button><button type="button" data-go="ali" style="--i:1">Partidos</button><button type="button" data-go="piz" style="--i:2">Pizarra</button></div>
@@ -990,7 +1076,10 @@ const sesSorted=()=>[...SES].sort((a,b)=>b.date.localeCompare(a.date)||(b.create
 /* tabs */
 function tab(t){if(!TITLES[t])t='hoy';const ch=S.tab!==t;S.tab=t;$$('.side [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));$('#ptitle').textContent=TITLES[t];if(ch)scrollTo({top:0});snap();glideSoon();if(t==='piz')pzShow()}
 $$('.side [data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){$$('#welc animateMotion,#welc animateTransform').forEach(a=>a.remove());$('#welc .wl-ball').setAttribute('transform','translate(426.1 172.8)')}
+function welcGo(){const w=$('#welc');if(!w.classList.contains('wpre'))return;w.classList.remove('wpre');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){$$('#welc animateMotion,#welc animateTransform').forEach(a=>a.remove());$('#welc .wl-ball').setAttribute('transform','translate(426.1 172.8)');return}
+  $$('#welc [begin="indefinite"]').forEach(a=>{try{a.beginElement()}catch{}})}
+if(window.__splashDone)welcGo();else addEventListener('mister:ready',welcGo,{once:true});
 $('#welc .wl').onclick=e=>{const b=e.target.closest('[data-go]');if(b)tab(b.dataset.go)};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)tab(g.dataset.go)});
 
