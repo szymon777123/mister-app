@@ -577,11 +577,32 @@ section.pane.on{animation:paneIn var(--t2) var(--ease)}
 .pzwide{width:100%;margin-top:10px}
 .pzopt [hidden]{display:none!important}
 .pzhint{font-size:12.5px;margin:8px 0 0;line-height:1.45}.pzhint:empty{display:none}
+.pztray{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;margin:-4px -2px 4px}.pztray::-webkit-scrollbar{display:none}
+.pztray button{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:0;height:58px;padding:5px 6px 4px;min-width:64px;border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:11.5px;font-weight:550;color:var(--ink2);transition:border-color var(--t1),box-shadow var(--t1),transform var(--t1)}
+.pztray button:hover{border-color:var(--line3)}.pztray button:active{transform:scale(.96)}
+.pztray button svg{width:24px;height:24px;flex:none}
+.pztray button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);color:var(--ink)}
+.pztray i{flex:none;width:1px;background:var(--line);margin:6px 3px}
+.pzth{font-size:12.5px;color:var(--mut);margin:0 0 10px;min-height:1.3em}.pzth b{color:var(--ink);font-weight:600}
+.pzst{position:relative}
+.pzpop{position:absolute;z-index:5;width:250px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 36px rgb(0 0 0/.24),0 2px 6px rgb(0 0 0/.1);display:flex;flex-direction:column;gap:9px;animation:pzpop .16s var(--ease)}
+.pzpop[hidden]{display:none}
+@keyframes pzpop{from{opacity:0;transform:translateY(4px) scale(.98)}}
+.pzpop h5{margin:0;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);font-weight:650}
+.pzpop .pr{display:flex;gap:6px}.pzpop .pr input{min-height:36px}.pzpop .pr input:first-child{width:58px;flex:none;text-align:center;font-weight:700}.pzpop .pr input:last-child{flex:1;min-width:0}.pzpop>input{min-height:36px}
+.pzpop .pc{display:flex;gap:7px;flex-wrap:wrap}.pzpop .pc button{width:26px;height:26px;min-height:0;padding:0;border-radius:50%;background:var(--c);border:2px solid var(--card);box-shadow:0 0 0 1px var(--line2)}.pzpop .pc button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.pzpop .pa{display:flex;gap:6px}.pzpop .pa button{flex:1;min-height:34px;padding:0 6px;font-size:13px}.pzpop .pa .dang{color:var(--red2)}
+.pzpls{display:flex;flex-wrap:wrap;gap:5px}.pzpls button{min-height:30px;padding:0 10px 0 4px;border-radius:999px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px}
+.pzpls b{min-width:22px;height:22px;padding:0 3px;border-radius:999px;background:#e2333d;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700}
+.pzpls button.on{opacity:.42}.pzpls button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);opacity:1}
+.pzrow2{display:flex;gap:6px}.pzrow2 button{flex:1;margin-top:10px;padding:0 8px}
+@media(min-width:1000px){.pztray{flex-wrap:wrap;overflow:visible}.pztray button{min-width:0;flex:1 1 56px;max-width:84px}}
+#pz-mod{display:flex;margin-bottom:8px}#pz-mod button{flex:1;padding:0 6px}
 .pzw.full{position:fixed;inset:0;z-index:60;background:var(--bg);padding:12px;display:flex;flex-direction:column}
 .pzw.full .pzbar{margin-bottom:10px}.pzw.full .pzopt{display:none}.pzw.full .pzmain{flex:1;min-height:0}.pzw.full .pzst{height:100%;align-items:center}
 body.pzfull{overflow:hidden}
 @media(max-width:999px){.pzmain{flex-direction:column;align-items:stretch}.pzopt{width:auto;position:static}}
-@media(max-width:699px){.pzbar{gap:8px}.pzt{max-width:100%;overflow-x:auto;scrollbar-width:none}.pzt::-webkit-scrollbar{display:none}.pzt button{flex:none;padding:0 10px}.pzt button span{display:none}.pzt button[aria-pressed=true] span{display:inline}
+@media(max-width:699px){.pzpop{width:min(250px,calc(100% - 8px))}.pztray button{min-width:58px;height:54px}.pzbar{gap:8px}.pzt{max-width:100%;overflow-x:auto;scrollbar-width:none}.pzt::-webkit-scrollbar{display:none}.pzt button{flex:none;padding:0 10px}.pzt button span{display:none}.pzt button[aria-pressed=true] span{display:inline}
   .pzact{margin-left:0}.pzact .pri span{display:none}.pzact .pri{padding:0 12px}.pzw.full .pzact .pri span{display:inline}}
 
 /* bienvenida */
@@ -1021,27 +1042,33 @@ details.attd summary::after{margin-left:6px}
       <div class="pzcol" id="pz-col" role="group" aria-label="Color del trazo"></div>
       <div class="pzact">
         <button type="button" class="icon" id="pz-undo" title="Deshacer" aria-label="Deshacer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 4 11l5 5M4 11h10.5a5 5 0 0 1 0 10H11"/></svg></button>
-        <button type="button" id="pz-wipe" title="Borrar flechas y trazos">Limpiar</button>
+        <button type="button" id="pz-wipe" title="Borrar flechas, trazos y zonas">Limpiar</button>
         <button type="button" class="pri" id="pz-full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Pantalla completa</span></button>
       </div>
     </div>
+    <div class="pztray" id="pz-tray" role="group" aria-label="Añadir fichas"></div>
+    <p class="pzth" id="pz-th"></p>
     <div class="pzmain">
-      <div class="pzst" id="pzst"><svg id="pzsvg" role="img" aria-label="Pizarra táctica"></svg></div>
+      <div class="pzst" id="pzst"><svg id="pzsvg" role="img" aria-label="Pizarra táctica"></svg><div class="pzpop" id="pz-pop" hidden></div></div>
       <aside class="pzopt card" id="pzopt">
         <h4>Campo</h4>
+        <div class="seg" id="pz-mod" role="group" aria-label="Modalidad"><button type="button" data-m="F5">F5</button><button type="button" data-m="F7">F7</button><button type="button" data-m="F8">F8</button><button type="button" data-m="F11">F11</button></div>
         <div class="seg" id="pz-fk" role="group" aria-label="Campo"><button type="button" data-fk="full" aria-pressed="true">Entero</button><button type="button" data-fk="half" aria-pressed="false">Mitad</button></div>
         <h4><i class="pzdot" style="--c:#e2333d"></i>Mi equipo</h4>
-        <select id="pz-us" aria-label="Sistema de mi equipo"></select>
-        <label class="chk tight"><input type="checkbox" id="pz-names"> Con los nombres de mi alineación</label>
+        <select id="pz-lu" aria-label="Alineación"></select>
+        <select id="pz-us" aria-label="Sistema de mi equipo" style="margin-top:6px"></select>
         <p class="mut pzhint" id="pz-nh"></p>
         <h4><i class="pzdot" style="--c:#1f6fe5"></i>Rival</h4>
         <select id="pz-them" aria-label="Sistema del rival"></select>
-        <button type="button" id="pz-reset" class="pzwide">Colocar fichas de nuevo</button>
+        <div class="pzrow2"><button type="button" id="pz-reset">Recolocar</button><button type="button" id="pz-clear">Vaciar campo</button></div>
+        <h4>Plantilla</h4>
+        <div class="pzpls" id="pz-pl"></div>
+        <p class="mut pzhint" id="pz-plh"></p>
         <hr>
         <h4>Guardar la jugada</h4>
         <input id="pz-name" placeholder="Ej.: Salida de balón" maxlength="60" autocomplete="off">
         <button type="button" id="pz-save" class="pzwide">Guardar en mi biblioteca</button>
-        <p class="mut pzhint">Arrastra las fichas con «Mover». Con las flechas y el lápiz dibuja encima; «Borrar» quita lo que toques.</p>
+        <p class="mut pzhint">Toca una ficha para cambiar número, nombre, color o tamaño. Arrástrala para moverla.</p>
       </aside>
     </div>
   </div>
@@ -1935,49 +1962,74 @@ async function cmSend(ex){const c=clone(ex);['id','cmId','libId'].forEach(k=>del
 
 /* ---------- pizarra táctica ---------- */
 const PZK='mister.pz',PZC=['#ffffff','#ffd21f','#1d1d21','#e2333d'];
-let PZ=null,PZHZ=false,pzH=[],pzD=null,pzRO=null;
-const pzMod=()=>defMod(),pzBg=()=>{const m=pzMod();return PZ.fk==='half'&&m!=='F5'?'medio_sup':m==='F5'?'sala':m==='F11'?'campo_v':'f7'};
+let PZ=null,PZHZ=false,pzH=[],pzD=null,pzRO=null,PZS=-1,PZSNAP=null;
+const PZA=[['us','Jugador','p','#e2333d'],['them','Rival','p','#1f6fe5'],['gk','Portero','p','#1fa463'],['jok','Comodín','p','#ffd21f'],0,['ball','Balón','m'],['balls','Balones','m'],['cone','Cono','m'],['marker','Seta','m'],['pole','Pica','m'],['ring','Aro','m'],['hurdle','Valla','m'],['ladder','Escalera','m'],['dummy','Maniquí','m'],['mini','Miniportería','m'],['goal','Portería','m'],['flag','Banderín','m'],0,['zone','Zona','a'],['txt','Texto','txt']];
+const PZP=[['#e2333d','Mi equipo'],['#1f6fe5','Rival'],['#1fa463','Portero'],['#ffd21f','Comodín'],['#ffffff','Blanco'],['#1d1d21','Negro']];
+const pzMod=()=>PZ&&SYS[PZ.mod]?PZ.mod:defMod(),pzBg=()=>{const m=pzMod();return PZ.fk==='half'&&m!=='F5'?'medio_sup':m==='F5'?'sala':m==='F11'?'campo_v':'f7'};
 function pzStore(){try{localStorage.setItem(PZK,JSON.stringify(PZ))}catch{}}
-function pzLu(){const t=today(),got=m=>{const l=m&&Array.isArray(m.lu)&&m.lu[0],F=l&&FORMS[fixForm(l.form)];if(!F||modOf(fixForm(l.form))!==pzMod())return null;const ps=F.map((_,i)=>plName(l.slots[i]));return ps.filter(Boolean).length>=3?{form:fixForm(l.form),ps,m}:null};
-  const nx=MS.filter(m=>m.date>=t).sort((a,b)=>a.date.localeCompare(b.date)),pv=MS.filter(m=>m.date<t).sort((a,b)=>b.date.localeCompare(a.date));for(const m of [...nx,...pv]){const r=got(m);if(r)return r}return null}
-function pzPlace(){const m=pzMod();PZ.bg=pzBg();const b=BGS[PZ.bg],W=b.w,H=b.h,half=PZ.bg==='medio_sup',X=fx=>r1(3+fx/100*(W-6)),It=[];
-  const L=PZ.names?pzLu():null;if(L&&modOf(L.form)===m)PZ.us=L.form;
+function pzLus(){const t=today(),R=[],nx=MS.filter(m=>m.date>=t).sort((a,b)=>a.date.localeCompare(b.date)),pv=MS.filter(m=>m.date<t).sort((a,b)=>b.date.localeCompare(a.date));
+  for(const m of [...nx,...pv]){const L=Array.isArray(m.lu)?m.lu:[];L.forEach((l,pi)=>{const f=l&&fixForm(l.form),F=f&&FORMS[f];if(!F)return;const ps=F.map((_,i)=>plName(l.slots&&l.slots[i]));if(ps.filter(Boolean).length<3)return;
+    R.push({key:m.id+':'+pi,form:f,ps,m,lab:`${cap(pd(m.date).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}))}${m.rival?' vs '+m.rival:''}${L.length>1?' · '+(pi+1)+'ª parte':''}`})})}
+  return R.slice(0,30)}
+const pzLu=()=>PZ&&PZ.lu?pzLus().find(r=>r.key===PZ.lu)||null:null;
+const pzNext=c=>{const u=new Set(PZ.items.filter(x=>x.t==='p'&&x.c===c).map(x=>String(x.n)));let n=1;while(u.has(String(n)))n++;return String(n)};
+function pzPlace(){const L=pzLu();if(L){PZ.mod=modOf(L.form);PZ.us=L.form}const m=pzMod();PZ.bg=pzBg();const b=BGS[PZ.bg],W=b.w,H=b.h,half=PZ.bg==='medio_sup',X=fx=>r1(3+fx/100*(W-6)),It=[];
   if(!FORMS[PZ.us]||modOf(PZ.us)!==m)PZ.us=firstOf(m);if(PZ.them&&(!FORMS[PZ.them]||modOf(PZ.them)!==m))PZ.them=firstOf(m);
   const lu=L&&L.form===PZ.us?L.ps:null;
-  FORMS[PZ.us].forEach(([fx,fy],i)=>{if(half&&i===0)return;const y=half?H*(.32+(fy-22)/54*.5):H*(.56+(fy-22)/68*.39),p=lu&&lu[i],it={t:'p',x:X(fx),y:r1(y),c:'#e2333d',n:p?String(p.num||p.name[0]):String(i+1)};if(p)it.lb=p.name.split(' ')[0];It.push(it)});
+  FORMS[PZ.us].forEach(([fx,fy],i)=>{if(half&&i===0)return;const y=half?H*(.32+(fy-22)/54*.5):H*(.56+(fy-22)/68*.39),p=lu&&lu[i],it={t:'p',x:X(fx),y:r1(y),c:'#e2333d',n:p?String(p.num||p.name[0]):String(i+1)};if(p){it.lb=p.name.split(' ')[0];it.pid=p.id}It.push(it)});
   if(PZ.them)FORMS[PZ.them].forEach(([fx,fy],i)=>{const y=half?H*(.05+(90-fy)/68*.55):H-H*(.56+(fy-22)/68*.39);It.push({t:'p',x:X(100-fx),y:r1(y),c:'#1f6fe5',n:String(i+1)})});
   It.push({t:'m',k:'ball',x:r1(W/2+4),y:r1(half?H*.6:H/2),r:0});PZ.items=It}
 function pzInit(){if(PZ)return;try{PZ=JSON.parse(localStorage.getItem(PZK)||'null')}catch{}
   if(!PZ||!Array.isArray(PZ.items)){PZ={fk:'full',us:firstOf(pzMod()),them:firstOf(pzMod()),names:false,tool:'mv',col:'#ffffff',items:[]};pzPlace()}
+  if(PZ.names&&!PZ.lu){const f=pzLus()[0];if(f)PZ.lu=f.key}delete PZ.names;if(!PZ.add)PZ.add='us';
   if(PZ.bg!==pzBg()){pzPlace()}pzStore()}
-const pzRot=(it,H)=>{const c={...it};if('x' in it){c.x=r1(H-it.y);c.y=it.x}if('x1' in it){c.x1=r1(H-it.y1);c.y1=it.x1;c.x2=r1(H-it.y2);c.y2=it.x2}if(it.pts)c.pts=it.pts.map(([x,y])=>[r1(H-y),x]);return c};
+const pzRot=(it,H)=>{const c={...it};if(it.t==='m'&&/goal|mini|ladder|hurdle/.test(it.k))c.r=(+it.r||0)+90;if('x' in it){c.x=r1(H-it.y);c.y=it.x}if('x1' in it){c.x1=r1(H-it.y1);c.y1=it.x1;c.x2=r1(H-it.y2);c.y2=it.x2}if(it.pts)c.pts=it.pts.map(([x,y])=>[r1(H-y),x]);return c};
 function pzDraw(){const sv=$('#pzsvg'),b=BGS[PZ.bg],W=b.w,H=b.h,bg=bgSVG(PZ.bg).s;
   sv.setAttribute('viewBox',PZHZ?`0 0 ${H} ${W}`:`0 0 ${W} ${H}`);
   sv.innerHTML=(PZHZ?`<g transform="translate(${H} 0) rotate(90)">${bg}</g>`:bg)+zs(PZHZ?PZ.items.map(it=>pzRot(it,H)):PZ.items);
-  sv.dataset.t=PZ.tool;$('#pz-undo').disabled=!pzH.length;$('#pz-wipe').disabled=!PZ.items.some(it=>it.t==='l'||it.t==='f')}
+  sv.dataset.t=PZ.tool;$('#pz-undo').disabled=!pzH.length;$('#pz-wipe').disabled=!PZ.items.some(it=>it.t==='l'||it.t==='f'||it.t==='a')}
 function pzFit(){if(!PZ||S.tab!=='piz')return;const st=$('#pzst'),sv=$('#pzsvg'),b=BGS[PZ.bg],full=$('#pzw').classList.contains('full'),
     aw=st.clientWidth,ah=Math.max(300,full?st.clientHeight:innerHeight-(st.getBoundingClientRect().top+scrollY)-24),
     v=Math.min(aw,ah*b.w/b.h),h=Math.min(aw,ah*b.h/b.w),hz=h*h*b.w/b.h>v*v*b.h/b.w*1.12,w=hz?h:v;
   if(hz!==PZHZ){PZHZ=hz;pzDraw()}sv.style.width=w+'px';sv.style.height=(hz?w*b.w/b.h:w*b.h/b.w)+'px'}
 function pzUI(){const m=pzMod(),L=pzLu();
   $$('#pz-tool [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===PZ.tool));
+  const ic=a=>a[2]==='p'?svgI(`<circle r="3.7" fill="${a[3]}" stroke="${lum(a[3])>.85?'#1d1d21':'#fff'}" stroke-width=".6"/>${a[0]==='jok'?'':`<text y="1.35" font-size="3.6" text-anchor="middle" font-weight="800" font-family="Inter,sans-serif" fill="${inkOn(a[3])}">${a[0]==='gk'?1:a[0]==='them'?'R':'J'}</text>`}`)
+    :a[2]==='m'?svgI(`<g transform="${/goal|ladder/.test(a[0])?'scale(.85)':'scale(1.8)'}">${matSVG(a[0])}</g>`,'-5.5 -5.5 11 11')
+    :a[2]==='a'?svgI('<rect x="-4" y="-3" width="8" height="6" rx=".8" fill="#ffd21f" fill-opacity=".3" stroke="#d4a500" stroke-width=".55" stroke-dasharray="1.2 .8"/>')
+    :svgI('<path d="M-3.2 -2.2v-1.4h6.4v1.4M0 -3.6v7.2M-1.5 3.6h3" fill="none" stroke="currentColor" stroke-width=".75" stroke-linecap="round"/>');
+  H('#pz-tray').h=PZA.map(a=>a?`<button type="button" data-a="${a[0]}" aria-pressed="${PZ.tool==='add'&&PZ.add===a[0]}">${ic(a)}<span>${a[1]}</span></button>`:'<i></i>').join('');
+  const A=PZA.find(a=>a&&a[0]===PZ.add),pl=PZ.tool==='add'&&/^pl:/.test(PZ.add)?plName(PZ.add.slice(3)):null;
+  $('#pz-th').innerHTML=PZ.tool==='add'?(pl?`Toca el campo para colocar a <b>${esc(pl.name)}</b>.`:PZ.add==='zone'?'Arrastra sobre el campo para marcar una <b>zona</b>.':A?`Toca el campo para añadir: <b>${A[1]}</b>. Puedes poner varios seguidos.`:''):PZ.tool==='mv'?'Toca una ficha para editarla · arrástrala para moverla · elige arriba qué añadir.':PZ.tool==='del'?'Toca lo que quieras quitar.':'Dibuja sobre el campo.';
+  $$('#pz-mod [data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  const on=new Set(PZ.items.map(it=>it.pid).filter(Boolean));
+  H('#pz-pl').h=[...PL].sort((a,b)=>(+a.num||99)-(+b.num||99)).map(p=>`<button type="button" data-pl="${esc(p.id)}" class="${on.has(p.id)?'on':''}" aria-pressed="${PZ.tool==='add'&&PZ.add==='pl:'+p.id}" title="${on.has(p.id)?'Ya está en el campo':'Colocar en el campo'}"><b>${esc(String(p.num||p.name[0]))}</b>${esc(p.name.split(' ')[0])}</button>`).join('');
+  $('#pz-plh').textContent=PL.length?'Toca un jugador y luego el campo para colocarlo.':'Añade jugadores en Equipo y podrás ponerlos aquí con su nombre.';
   H('#pz-col').h=PZC.map(c=>`<button type="button" data-c="${c}" style="--c:${c}" aria-pressed="${PZ.col===c}" aria-label="Color ${c}"></button>`).join('');
-  $('#pz-fk').closest('.pzopt').querySelector('h4').hidden=$('#pz-fk').hidden=m==='F5';
+  $('#pz-fk').hidden=m==='F5';
   $$('#pz-fk [data-fk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fk===(PZ.fk||'full')));
   const o=SYS[m].map(sy=>`<option value="${m} ${sy}">${sy}</option>`).join('');
   H('#pz-us').h=o;$('#pz-us').value=PZ.us;H('#pz-them').h='<option value="">Sin rival</option>'+o;$('#pz-them').value=PZ.them||'';
-  const nm=$('#pz-names');nm.disabled=!L;nm.checked=!!(PZ.names&&L);
-  $('#pz-nh').textContent=L?`${cap(pd(L.m.date).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}))}${L.m.rival?' vs '+L.m.rival:''} · 1ª parte (${L.form.split(' ')[1]})`:'Cuando prepares una alineación en Partidos podrás cargarla aquí con los nombres.';
+  const LS=pzLus();H('#pz-lu').h='<option value="">Sin alineación (solo números)</option>'+LS.map(r=>`<option value="${esc(r.key)}">${esc(r.lab)} · ${r.form.replace(' ',' · ')}</option>`).join('');$('#pz-lu').value=L?L.key:'';$('#pz-lu').disabled=!LS.length;
+  $('#pz-nh').textContent=LS.length?(L?'Las fichas llevan los nombres de esa alineación.':'Elige una alineación guardada para ver los nombres.'):'Cuando prepares una alineación en Partidos podrás cargarla aquí con los nombres.';
   glideSoon()}
-function pzShow(){pzInit();if(PZ.bg!==pzBg()){pzPlace();pzStore()}pzUI();pzDraw();requestAnimationFrame(pzFit);
+function pzShow(){pzInit();pzClose();if(PZ.bg!==pzBg()){pzPlace();pzStore()}pzUI();pzDraw();requestAnimationFrame(pzFit);
   if(!pzRO&&'ResizeObserver' in window){pzRO=new ResizeObserver(()=>pzFit());pzRO.observe($('#pzst'))}}
 addEventListener('resize',()=>pzFit());
 const pzPush=()=>{pzH.push(JSON.stringify(PZ.items));if(pzH.length>80)pzH.shift()};
 function pzPt(e){const sv=$('#pzsvg'),m=sv.getScreenCTM(),b=BGS[PZ.bg];let p={x:0,y:0};if(m){const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());p={x:q.x,y:q.y}}
   return PZHZ?{x:r1(p.y),y:r1(b.h-p.x)}:{x:r1(p.x),y:r1(p.y)}}
 $('#pzsvg').addEventListener('pointerdown',e=>{if(!PZ||e.button>0)return;e.preventDefault();const P=pzPt(e),tg=e.target.closest('[data-i]'),t=PZ.tool,sv=$('#pzsvg');
-  if(t==='mv'){if(!tg)return;pzPush();pzD={i:+tg.dataset.i,x:P.x,y:P.y,mv:0};sv.setPointerCapture(e.pointerId);return}
-  if(t==='del'){if(!tg)return;pzPush();PZ.items.splice(+tg.dataset.i,1);pzDraw();pzStore();return}
+  const was=!$('#pz-pop').hidden;pzClose();
+  if(t==='mv'){if(!tg)return;pzPush();pzD={i:+tg.dataset.i,x:P.x,y:P.y,mv:0,was:was&&PZS===+tg.dataset.i};sv.setPointerCapture(e.pointerId);return}
+  if(t==='add'){const k=PZ.add||'us',A=PZA.find(a=>a&&a[0]===k),pl=/^pl:/.test(k)?plName(k.slice(3)):null;pzPush();
+    if(k==='zone'){PZ.items.push({t:'a',k:'rect',c:PZ.col==='#ffffff'?'#ffd21f':PZ.col,x1:P.x,y1:P.y,x2:P.x,y2:P.y});pzD={nw:PZ.items.length-1};sv.setPointerCapture(e.pointerId);pzDraw();return}
+    let it;if(k==='txt')it={t:'txt',x:P.x,y:P.y,c:'#ffffff',s:'Texto'};
+    else if(A&&A[2]==='m')it={t:'m',k,x:P.x,y:P.y,r:0};
+    else{const c=pl?'#e2333d':A?A[3]:'#e2333d';it={t:'p',x:P.x,y:P.y,c};if(pl){it.n=String(pl.num||pl.name[0]);it.lb=pl.name.split(' ')[0];it.pid=pl.id}else if(k!=='jok')it.n=pzNext(c)}
+    PZ.items.push(it);pzD={i:PZ.items.length-1,x:P.x,y:P.y,mv:1,txt:k==='txt'};sv.setPointerCapture(e.pointerId);
+    if(pl){PZ.tool='mv';PZ.add='us';pzUI()}pzDraw();return}
+  if(t==='del'){if(!tg)return;pzPush();PZ.items.splice(+tg.dataset.i,1);pzDraw();pzStore();pzUI();return}
   pzPush();const it=t==='pen'?{t:'f',pts:[[P.x,P.y]],c:PZ.col,w:.6,ar:false}:{t:'l',k:t,c:PZ.col,w:.6,x1:P.x,y1:P.y,x2:P.x,y2:P.y};
   PZ.items.push(it);pzD={nw:PZ.items.length-1};sv.setPointerCapture(e.pointerId);pzDraw()});
 $('#pzsvg').addEventListener('pointermove',e=>{if(!pzD)return;const P=pzPt(e);
@@ -1986,18 +2038,50 @@ $('#pzsvg').addEventListener('pointermove',e=>{if(!pzD)return;const P=pzPt(e);
   if('x' in it){it.x=r1(it.x+dx);it.y=r1(it.y+dy)}else if(it.pts)it.pts=it.pts.map(p=>[r1(p[0]+dx),r1(p[1]+dy)]);else{it.x1=r1(it.x1+dx);it.y1=r1(it.y1+dy);it.x2=r1(it.x2+dx);it.y2=r1(it.y2+dy)}pzDraw()});
 function pzEnd(){if(!pzD)return;const d=pzD;pzD=null;
   if(d.nw!=null){const it=PZ.items[d.nw],L=it.t==='f'?it.pts.length:Math.hypot(it.x2-it.x1,it.y2-it.y1);if((it.t==='f'&&L<3)||(it.t!=='f'&&L<2.5)){PZ.items.splice(d.nw,1);pzH.pop()}}
-  else if(!d.mv)pzH.pop();
-  pzDraw();pzStore()}
+  else if(!d.mv){pzH.pop();if(!d.was)pzPop(d.i)}
+  pzDraw();pzStore();if(d.txt)pzPop(d.i,1);if(PZ.tool!=='add'||d.nw!=null)pzUI()}
+function pzClose(){const pp=$('#pz-pop');if(!pp||pp.hidden)return;pp.hidden=true;PZSNAP=null}
+const pzChg=()=>{if(PZSNAP){pzH.push(PZSNAP);if(pzH.length>80)pzH.shift();PZSNAP=null}};
+function pzPop(i,focus){const it=PZ.items[i],pp=$('#pz-pop');if(!it)return;PZS=i;PZSNAP=JSON.stringify(PZ.items);
+  const sw=(L,cur)=>`<div class="pc">${L.map(([c,n])=>`<button type="button" data-pc="${c}" style="--c:${c}" aria-pressed="${okC(cur)===okC(c)}" title="${n}" aria-label="${n}"></button>`).join('')}</div>`,PC=PZC.map(c=>[c,'Color']);
+  let h='';
+  if(it.t==='p')h=`<h5>Jugador</h5><div class="pr"><input id="pp-n" value="${esc(it.n||'')}" maxlength="3" placeholder="Nº" aria-label="Número" inputmode="text" autocomplete="off"><input id="pp-lb" value="${esc(it.lb||'')}" maxlength="14" placeholder="Nombre (opcional)" aria-label="Nombre" autocomplete="off"></div>${sw(PZP,it.c)}`;
+  else if(it.t==='txt')h=`<h5>Texto</h5><input id="pp-s" value="${esc(it.s||'')}" maxlength="40" aria-label="Texto" autocomplete="off">${sw(PC,it.c)}`;
+  else if(it.t==='m')h=`<h5>${esc((MATS.find(m=>m[0]===it.k)||[0,'Material'])[1])}</h5>`;
+  else h=`<h5>${it.t==='a'?'Zona':it.t==='f'?'Trazo':'Flecha'}</h5>${sw(it.t==='a'?[...PC,['#1f6fe5','Azul']]:PC,it.c)}`;
+  const big=it.t==='p'||it.t==='m'||it.t==='txt';
+  h+=`<div class="pa">${big?'<button type="button" data-pa="sm" aria-label="Más pequeño">A−</button><button type="button" data-pa="lg" aria-label="Más grande">A+</button>':''}${it.t==='m'&&it.k!=='ball'?'<button type="button" data-pa="rot">Girar</button>':''}<button type="button" class="dang" data-pa="del">Quitar</button></div>`;
+  pp.innerHTML=h;pp.hidden=false;
+  const st=$('#pzst').getBoundingClientRect(),g=$(`#pzsvg [data-i="${i}"]`),r=g?g.getBoundingClientRect():st,pw=pp.offsetWidth,ph=pp.offsetHeight;
+  let x=r.left+r.width/2-st.left-pw/2,y=r.bottom-st.top+8;x=Math.max(4,Math.min(st.width-pw-4,x));if(y+ph>st.height-4)y=Math.max(4,r.top-st.top-ph-8);
+  pp.style.left=x+'px';pp.style.top=y+'px';
+  if(focus){const f=pp.querySelector('input');if(f){f.focus();f.select()}}}
+$('#pz-pop').addEventListener('input',e=>{const it=PZ.items[PZS];if(!it)return;pzChg();const v=e.target.value;
+  if(e.target.id==='pp-n')it.n=v.trim();if(e.target.id==='pp-lb'){it.lb=v.trim();if(!it.lb)delete it.lb}if(e.target.id==='pp-s')it.s=v;pzDraw();pzStore()});
+$('#pz-pop').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pzClose()}});
+$('#pz-pop').addEventListener('click',e=>{const it=PZ.items[PZS];if(!it)return;const c=e.target.closest('[data-pc]'),a=e.target.closest('[data-pa]');
+  if(c){pzChg();it.c=c.dataset.pc;if(it.t==='p'&&!it.pid&&!it.n&&c.dataset.pc!=='#ffd21f')it.n=pzNext(it.c);pzDraw();pzStore();$$('#pz-pop [data-pc]').forEach(b=>b.setAttribute('aria-pressed',b===c));return}
+  if(!a)return;const k=a.dataset.pa;pzChg();
+  if(k==='del'){PZ.items.splice(PZS,1);pzClose();pzDraw();pzStore();pzUI();return}
+  if(k==='sm'||k==='lg')it.z=Math.round(Math.min(2.2,Math.max(.6,(+it.z||1)+(k==='lg'?.2:-.2)))*10)/10;
+  if(k==='rot')it.r=((+it.r||0)+45)%360;
+  pzDraw();pzStore()});
 $('#pzsvg').addEventListener('pointerup',pzEnd);$('#pzsvg').addEventListener('pointercancel',pzEnd);
-$('#pz-tool').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;PZ.tool=b.dataset.t;pzUI();pzDraw();pzStore()};
+$('#pz-tool').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;pzClose();PZ.tool=b.dataset.t;pzUI();pzDraw();pzStore()};
+$('#pz-tray').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;pzClose();const k=b.dataset.a;if(PZ.tool==='add'&&PZ.add===k)PZ.tool='mv';else{PZ.tool='add';PZ.add=k}pzUI();pzDraw();pzStore()};
+$('#pz-pl').onclick=e=>{const b=e.target.closest('[data-pl]');if(!b)return;pzClose();const p=plName(b.dataset.pl);if(!p)return;
+  if(b.classList.contains('on')){const i=PZ.items.findIndex(it=>it.pid===p.id);if(i>=0){PZ.tool='mv';pzUI();pzDraw();pzPop(i)}return}
+  const k='pl:'+p.id;if(PZ.tool==='add'&&PZ.add===k){PZ.tool='mv';PZ.add='us'}else{PZ.tool='add';PZ.add=k}pzUI();pzDraw();pzStore();if(PZ.tool==='add'&&innerWidth<1000)$('#pzst').scrollIntoView({behavior:'smooth',block:'center'})};
+$('#pz-mod').onclick=e=>{const b=e.target.closest('[data-m]');if(!b||b.dataset.m===pzMod())return;PZ.mod=b.dataset.m;const L=pzLu();if(L&&modOf(L.form)!==PZ.mod)PZ.lu='';pzRe()};
+$('#pz-lu').onchange=e=>{PZ.lu=e.target.value;pzRe(PZ.lu?'Alineación cargada':'')};
+$('#pz-clear').onclick=()=>{pzClose();pzPush();PZ.items=[];pzDraw();pzStore();pzUI();toast('Campo vacío: añade las fichas que quieras')};
 $('#pz-col').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;PZ.col=b.dataset.c;if(PZ.tool==='mv'||PZ.tool==='del')PZ.tool='run';pzUI();pzDraw();pzStore()};
-$('#pz-undo').onclick=()=>{if(!pzH.length)return;PZ.items=JSON.parse(pzH.pop());pzDraw();pzStore()};
-$('#pz-wipe').onclick=()=>{pzPush();PZ.items=PZ.items.filter(it=>it.t!=='l'&&it.t!=='f');pzDraw();pzStore();toast('Flechas y trazos borrados')};
-function pzRe(msg){pzPush();pzPlace();pzUI();pzDraw();pzFit();pzStore();if(msg)toast(msg)}
+$('#pz-undo').onclick=()=>{pzClose();if(!pzH.length)return;PZ.items=JSON.parse(pzH.pop());pzDraw();pzStore()};
+$('#pz-wipe').onclick=()=>{pzPush();PZ.items=PZ.items.filter(it=>it.t!=='l'&&it.t!=='f'&&it.t!=='a');pzDraw();pzStore();toast('Flechas y trazos borrados')};
+function pzRe(msg){pzClose();pzPush();pzPlace();pzUI();pzDraw();pzFit();pzStore();if(msg)toast(msg)}
 $('#pz-fk').onclick=e=>{const b=e.target.closest('[data-fk]');if(!b||b.dataset.fk===PZ.fk)return;PZ.fk=b.dataset.fk;pzRe()};
-$('#pz-us').onchange=e=>{PZ.us=e.target.value;const L=pzLu();if(PZ.names&&L&&L.form!==PZ.us)PZ.names=false;pzRe()};
+$('#pz-us').onchange=e=>{PZ.us=e.target.value;const L=pzLu();if(L&&L.form!==PZ.us)PZ.lu='';pzRe()};
 $('#pz-them').onchange=e=>{PZ.them=e.target.value;pzRe()};
-$('#pz-names').onchange=e=>{PZ.names=e.target.checked;pzRe(PZ.names?'Alineación cargada':'')};
 $('#pz-reset').onclick=()=>pzRe('Fichas colocadas de nuevo');
 $('#pz-save').onclick=async()=>{if(!store){toast('Aún conectando');return}const nm=$('#pz-name').value.trim()||'Pizarra '+pd(today()).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
   const ex={...blankEx(),id:newId(),name:nm,tags:['pizarra'],intro:'Jugada preparada en la pizarra',draws:[{bg:PZ.bg,items:clone(PZ.items)}],created:Date.now(),updated:Date.now()};
@@ -2009,7 +2093,8 @@ function pzFull(on){const w=$('#pzw');w.classList.toggle('full',on);document.bod
   requestAnimationFrame(()=>{pzFit();glideSoon()})}
 $('#pz-full').onclick=()=>pzFull(!$('#pzw').classList.contains('full'));
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#pzw').classList.contains('full'))pzFull(false)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pzw').classList.contains('full'))pzFull(false)});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#pz-pop').hidden){pzClose();return}if($('#pzw').classList.contains('full'))pzFull(false)});
+document.addEventListener('pointerdown',e=>{if(!$('#pz-pop').hidden&&!e.target.closest('#pz-pop,#pzsvg'))pzClose()},true);
 /* modo administrador: importar lo recibido y publicar comunidad.json */
 function cmAdmin(){if(!ADMIN){H('#cm-admin').h='';return}
   if(!CMD){H('#cm-admin').h=`<div class="card cmadm"><h3>Modo administrador</h3><p class="mut" style="margin:4px 0 0">Prepara la próxima versión de la comunidad: importa ejercicios recibidos, elige sus categorías y publícala.</p><div class="row"><button type="button" class="pri" data-cx="start">Empezar a editar</button><button type="button" class="ghost" data-cx="off">Salir del modo administrador</button></div></div>`;return}
