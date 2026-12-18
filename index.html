@@ -279,7 +279,7 @@ ol li.sec{margin-left:-1.2em}
 .upl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 .upl button{height:auto;text-align:left;padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;font-weight:500}
 .upl .day{text-align:center;min-width:44px}.upl .day b{display:block;font-size:22px;font-weight:800;line-height:1}.upl .day small{font-size:12px;color:var(--mut)}
-.upl strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.upl small{color:var(--mut)}
+.upl .um strong{color:light-dark(#1f56c9,#8fb2ff)}.upl strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.upl small{color:var(--mut)}
 #planbar:empty{display:none}
 .pbar{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border-radius:12px;margin-bottom:14px;background:light-dark(#e8efff,#1a2540);border:1px solid light-dark(#c9d8ff,#2a3c66)}
 .pbar.mine{background:var(--soft);border-color:var(--line)}
@@ -451,6 +451,17 @@ details.attd summary::-webkit-details-marker{display:none}details.attd summary{l
 .sk.h{height:28px;width:60%}.sk.s{width:40%}
 @keyframes shim{from{background-position:100% 0}to{background-position:-150% 0}}
 @keyframes growX{from{transform:scaleX(0)}}@keyframes growY{from{transform:scaleY(0)}}
+/* partidos: cabecera y lista */
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.mhead h3{font-size:18px}.mhead p{margin:4px 0 0;font-size:13.5px}.mhead .okt{color:var(--ok);font-weight:600}
+.opt{font-weight:500;color:var(--mut);opacity:.75;font-size:12px}
+#mlist{display:grid;gap:8px;margin:0 0 16px}#mlist:empty{display:none}
+#mlist .ml{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#mlist .ml>span{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);min-width:78px}
+.mchip{min-height:34px;font-weight:550;border-color:var(--line2);background:var(--card)}
+.mchip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.mchip em{font-style:normal;color:var(--mut);font-weight:500}.mchip[aria-pressed=true] em{color:inherit;opacity:.7}
+@media(max-width:699px){.mhead{flex-wrap:wrap}.mhead>.row{width:100%}.mhead #m-save{flex:1}#mlist .ml>span{width:100%}}
 /* movimiento: pestañas, modales, toasts */
 section.pane.on{animation:paneIn var(--t2) var(--ease)}
 @keyframes paneIn{from{opacity:0;transform:translateY(6px)}}
@@ -607,7 +618,7 @@ section.pane.on{animation:paneIn var(--t2) var(--ease)}
     </div>
     <div class="card" id="cal-day" aria-live="polite"></div>
   </div>
-  <div class="card" style="margin-top:16px"><h3 style="margin-bottom:8px">Próximos entrenamientos</h3><div id="cal-up"></div></div>
+  <div class="card" style="margin-top:16px"><h3 style="margin-bottom:8px">Próximos entrenamientos y partidos</h3><div id="cal-up"></div></div>
 </section>
 
 <section class="pane" id="p-lib">
@@ -618,21 +629,23 @@ section.pane.on{animation:paneIn var(--t2) var(--ease)}
 
 <section class="pane" id="p-ali">
   <div class="card" style="margin-bottom:16px">
+    <div class="mhead"><div><h3 id="m-h">Partido</h3><p class="mut" id="m-st"></p></div>
+      <div class="row tight"><button type="button" class="pri" id="m-save">Guardar partido</button><div class="more"><button type="button" class="icon" id="m-more" aria-label="Más opciones del partido" aria-expanded="false" aria-haspopup="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button><div class="menu" id="m-menu" role="menu" hidden><button type="button" role="menuitem" id="m-new">Nuevo partido</button><button type="button" role="menuitem" class="danger" id="m-del">Borrar partido</button></div></div></div></div>
+    <div id="mlist"></div>
     <div class="row" style="margin-bottom:14px"><span class="lbl">Modalidad</span><div class="seg" id="m-mod" role="group" aria-label="Modalidad"><button type="button" data-mod="F5" aria-pressed="false">F5</button><button type="button" data-mod="F7" aria-pressed="false">F7</button><button type="button" data-mod="F8" aria-pressed="false">F8</button><button type="button" data-mod="F11" aria-pressed="false">F11</button></div></div>
     <div class="mf">
       <div><label for="m-date">Día del partido</label><input type="date" id="m-date"></div>
-      <div><label for="m-rival">Rival</label><input id="m-rival" placeholder="Rival" autocomplete="off"></div>
+      <div><label for="m-rival">Rival</label><input id="m-rival" placeholder="Por confirmar" autocomplete="off"></div>
       <div><label for="m-parts">Partes</label><select id="m-parts"><option value="2">2 partes</option><option value="3">3 partes</option><option value="4">4 partes</option></select></div>
       <div><label for="m-min">Minutos por parte</label><input type="number" id="m-min" min="1" max="60" inputmode="numeric"></div>
-      <div><label for="m-hora">Hora de quedada</label><input type="time" id="m-hora"></div>
-      <div><label for="m-lugar">Campo / lugar</label><input id="m-lugar" placeholder="Campo municipal…" autocomplete="off"></div>
+      <div><label for="m-hora">Quedada <span class="opt">opcional</span></label><input type="time" id="m-hora"></div>
+      <div><label for="m-lugar">Campo <span class="opt">opcional</span></label><input id="m-lugar" placeholder="Por confirmar" autocomplete="off"></div>
     </div>
     <details class="conv" id="conv" open><summary><b>Convocatoria</b> <span id="convn" class="mut"></span></summary>
       <div class="row" style="margin:8px 0 10px"><button type="button" id="cv-all">Todos</button><button type="button" id="cv-none">Ninguno</button><button type="button" class="pri" id="cv-copy">Copiar para WhatsApp</button></div>
       <div class="att" id="cvl"></div>
       <textarea id="cvtxt" readonly hidden rows="8" aria-label="Texto de la convocatoria"></textarea>
     </details>
-    <div class="row" id="mlist" style="margin-top:12px"></div>
   </div>
   <div class="parts" id="parts" role="tablist" aria-label="Partes del partido"></div>
   <div class="grid lu">
@@ -856,7 +869,7 @@ function header(){
   /* próximo partido */
   const nm=nextMatch();
   if(nm){const cv=nm._t?null:convOf(nm).filter(id=>plName(id)),dd=Math.round((pd(nm.date)-pd(today()))/864e5);
-    H('#c-next').h=lab('Próximo partido',`<span class="tag">${esc(nm.mod||T.mod||'')}</span>`)+`<div class="nm-m"><div class="cdn${dd<=1?' hot':''}"><b>${dd===0?'Hoy':dd}</b><small>${dd===0?'a jugar':dd===1?'día':'días'}</small></div><div><b class="nm-vs">${esc(T.equipo||'Mi equipo')} <span>vs</span> ${esc(nm.rival||'rival por definir')}</b><small>${esc(cap(fmt(nm.date)))}${nm.hora?' · '+esc(nm.hora):''}${nm.lugar?' · '+esc(nm.lugar):''}</small></div></div>`+(cv?`<div class="nm-c"><div class="avs">${cv.slice(0,5).map(id=>`<i>${esc(plName(id).num||ini(plName(id).name))}</i>`).join('')}${cv.length>5?`<i>+${cv.length-5}</i>`:''}</div><span>${cv.length} convocados</span></div>`:'')+`<button type="button" class="soft full" data-open="${esc(nm.date)}">Preparar alineación</button>`}
+    H('#c-next').h=lab('Próximo partido',`<span class="tag">${esc(nm.mod||T.mod||'')}</span>`)+`<div class="nm-m"><div class="cdn${dd<=1?' hot':''}"><b>${dd===0?'Hoy':dd}</b><small>${dd===0?'a jugar':dd===1?'día':'días'}</small></div><div><b class="nm-vs">${esc(T.equipo||'Mi equipo')} <span>vs</span> ${esc(nm.rival||'rival por definir')}</b><small>${esc(cap(fmt(nm.date)))}${nm.hora?' · '+esc(nm.hora):' · hora por confirmar'}${nm.lugar?' · '+esc(nm.lugar):''}</small></div></div>`+(cv&&cv.length?`<div class="nm-c"><div class="avs">${cv.slice(0,5).map(id=>`<i>${esc(plName(id).num||ini(plName(id).name))}</i>`).join('')}${cv.length>5?`<i>+${cv.length-5}</i>`:''}</div><span>${cv.length} convocados</span></div>`:'')+`<button type="button" class="soft full" data-open="${esc(nm.date)}">Preparar alineación</button>`}
   else H('#c-next').h=lab('Próximo partido')+`<p class="emp">Sin partidos programados. Crea uno para hacer la convocatoria y la alineación.</p><button type="button" class="full" data-open="${today()}">Crear partido</button>`;
   /* semana */
   const mon=new Date();mon.setDate(mon.getDate()-(mon.getDay()+6)%7);
@@ -1059,7 +1072,13 @@ function lineup(){
   if(!M)return;
   $('#m-date').value=M.date;$('#m-rival').value=M.rival||'';$('#m-parts').value=M.parts;$('#m-min').value=M.min;
   const L=[...MS].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);
-  H('#mlist').h=L.length?'<span class="mut">Partidos guardados:</span>'+L.map(m=>`<button type="button" class="mchip" data-d="${esc(m.id)}" aria-pressed="${m.id===M.id}">${esc(fmt(m.date))}${m.rival?' · '+esc(m.rival):''}</button>`).join(''):'<span class="mut">Elige la fecha del partido. Se guarda en cuanto colocas a alguien.</span>';
+  const chip=m=>`<button type="button" class="mchip" data-d="${esc(m.id)}" aria-pressed="${m.id===M.id}">${esc(fmt(m.date))} · ${m.rival?esc(m.rival):'<em>rival por definir</em>'}${m.hora?' · '+esc(m.hora):m.date>=today()?' · <em>sin hora</em>':''}</button>`;
+  const UP=MS.filter(m=>m.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)),PA=MS.filter(m=>m.date<today()).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+  H('#mlist').h=(UP.length?`<div class="ml"><span>Próximos</span>${UP.map(chip).join('')}</div>`:'')+(PA.length?`<div class="ml"><span>Jugados</span>${PA.map(chip).join('')}</div>`:'');
+  {const sv=!M._new,miss=[!M.rival&&'rival',!M.hora&&'hora',!M.lugar&&'campo'].filter(Boolean),ls=a=>a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:a[0];
+   $('#m-h').textContent=cap(pd(M.date).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))+(M.rival?' · vs '+M.rival:'');
+   H('#m-st').h=sv?`<span class="okt">✓ Guardado en el calendario</span>${miss.length?` · Falta ${ls(miss)}: complétalo cuando lo sepas.`:''}`:'Sin guardar. Basta con el día: rival, hora y campo puedes ponerlos después.';
+   $('#m-save').hidden=sv;$('#m-del').hidden=!sv;}
   const P=S.part||0;
   H('#parts').h=M.lu.slice(0,M.parts).map((l,k)=>{const F=FORMS[l.form]||[],n=l.slots.slice(0,F.length).filter(id=>plName(id)).length,c=(l.subs||[]).filter(s=>s.in&&s.out).length;return `<button type="button" role="tab" data-p="${k}" aria-selected="${k===P}"><b>${k+1}ª parte</b><small>${esc(l.form)} · ${n}/${F.length}${c?` · ${c} cambio${c>1?'s':''}`:''} · ${esc(M.min)}'</small></button>`}).join('');
   const LU=M.lu[P];if(!FORMS[LU.form])LU.form=defForm();const F=FORMS[LU.form],subs=sortedSubs(LU);
@@ -1098,7 +1117,18 @@ function minutesTab(){
 }
 $('#msort').onchange=minutesTab;
 $('#mxtab').onclick=e=>{const d=e.target.closest('[data-d]')?.dataset.d;if(d){openMatch(d);tab('ali');scrollTo({top:0})}};
-$('#m-date').onchange=e=>openMatch(e.target.value);
+$('#m-date').onchange=e=>{const nd=e.target.value;if(!/^\d{4}-\d\d-\d\d$/.test(nd)){e.target.value=M.date;return}if(M._new){openMatch(nd);return}moveM(nd)};
+function moveM(nd){if(nd===M.id)return;if(MS.some(x=>x.id===nd)){toast('Ya hay un partido ese día');$('#m-date').value=M.date;return}
+  const old=M.id;MS=MS.filter(x=>x.id!==old);if(store)mq=mq.then(()=>store.del('matches',old)).catch(()=>{});
+  M.id=nd;M.date=nd;S.mdate=nd;saveM();snap();toast('Partido movido al '+fmt(nd))}
+const MM=$('#m-menu'),MB=$('#m-more'),mmClose=()=>{MM.hidden=true;MB.setAttribute('aria-expanded','false')};
+MB.onclick=e=>{e.stopPropagation();MM.hidden=!MM.hidden;MB.setAttribute('aria-expanded',String(!MM.hidden))};
+document.addEventListener('click',e=>{if(!MM.hidden&&!e.target.closest('#p-ali .more'))mmClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!MM.hidden){mmClose();MB.focus()}});
+$('#m-save').onclick=()=>{saveM();snap();toast(`Partido guardado para el ${fmt(M.date)}${M.hora&&M.lugar?'':'. Completa lo que falte cuando lo sepas'}`)};
+$('#m-new').onclick=()=>{mmClose();const d=new Date();d.setDate(d.getDate()+(6-d.getDay()+7)%7);while(MS.some(x=>x.id===iso(d)))d.setDate(d.getDate()+7);openMatch(iso(d));scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#m-date').focus(),60);toast('Elige el día del partido y pulsa «Guardar partido»')};
+$('#m-del').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Pulsa otra vez';clearTimeout(b.t);b.t=setTimeout(()=>{delete b.dataset.sure;b.textContent='Borrar partido'},3500);return}
+  delete b.dataset.sure;b.textContent='Borrar partido';mmClose();const id=M.id;MS=MS.filter(x=>x.id!==id);if(store)mq=mq.then(()=>store.del('matches',id)).catch(()=>toast('No se pudo borrar'));openMatch(id);toast('Partido borrado')};
 $('#m-rival').onchange=e=>{M.rival=e.target.value.trim();saveM()};
 $('#m-parts').onchange=e=>{const n=+e.target.value;if(num(M.min)===minFor(M.parts))M.min=minFor(n);M.parts=n;ensure();S.part=Math.min(S.part||0,n-1);saveM();snap()};
 $('#m-min').onchange=e=>{const v=num(e.target.value);if(v>0){M.min=v;saveM()}else lineup()};
@@ -1490,12 +1520,13 @@ function calendar(){S.cal=S.cal||{};const n=new Date(),y=S.cal.y??n.getFullYear(
   H('#cal-day').h=`<div class="dayh"><h3>${esc(cap(pd(sel).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})))}</h3>${sel===today()?'<span class="pill">Hoy</span>':''}</div>`
     +P.map(p=>`<div class="ditem" data-plan="${esc(p.id)}"><span class="tg2" style="color:var(--red2)">Planificado</span><b>${esc(pTitle(p))}</b><small class="mut">${nEj(exCount(p))}${minOf(p)?' · '+minOf(p)+' min':''}</small>${list(p.tasks)}<div class="row"><button type="button" class="pri" data-pa="open">${sel===today()?'Abrir y entrenar':'Abrir para editar'}</button><button type="button" data-pa="move">Mover de día</button><button type="button" class="ghost" data-pa="del">Borrar</button></div><div class="mv" hidden><label>Nueva fecha<input type="date" value="${esc(p.date)}" data-pa="date"></label></div></div>`).join('')
     +SD.map(x=>`<div class="ditem"><span class="tg2" style="color:var(--ok)">Hecho${x.rate?' · '+esc(RL[x.rate]||''):''}</span><b>${esc(x.title||(x.tasks||[]).find(t=>!isSec(t))?.n||'Sesión')}</b><small class="mut">${nEj(exCount(x))}${x.dur?' · '+esc(x.dur)+' min reales':''}${Array.isArray(x.att)?' · '+x.att.length+' jugadores':''}</small>${list(x.tasks)}<div class="row"><button type="button" data-sd="${esc(x.id)}">Ver en Sesiones</button></div></div>`).join('')
-    +MD.map(x=>`<div class="ditem"><span class="tg2" style="color:light-dark(#1f56c9,#8fb2ff)">Partido</span><b>${esc(T.equipo||'Mi equipo')} – ${esc(x.rival||'Rival por definir')}</b><small class="mut">${[x.hora&&'Quedada '+x.hora,x.lugar].filter(Boolean).map(esc).join(' · ')}</small><div class="row"><button type="button" data-md="${esc(x.id)}">Abrir alineación</button></div></div>`).join('')
+    +MD.map(x=>`<div class="ditem"><span class="tg2" style="color:light-dark(#1f56c9,#8fb2ff)">Partido</span><b>${esc(T.equipo||'Mi equipo')} – ${esc(x.rival||'Rival por definir')}</b><small class="mut">${[x.hora?'Quedada '+x.hora:'Hora por confirmar',x.lugar||'Campo por confirmar'].map(esc).join(' · ')}</small><div class="row"><button type="button" data-md="${esc(x.id)}">Abrir partido</button></div></div>`).join('')
     +(P.length||SD.length||MD.length?'':'<p class="mut" style="margin:6px 0 0">Nada este día.</p>')
-    +`<button type="button" class="soft wide" style="margin-top:14px" data-newp="${sel}">+ Planificar entrenamiento este día</button>`;
-  const up=[...PLN].filter(p=>p.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)||(a.created||0)-(b.created||0)).slice(0,12);
-  H('#cal-up').h=up.length?`<div class="upl">${up.map(p=>`<button type="button" data-goto="${esc(p.date)}"><div class="day"><b>${pd(p.date).getDate()}</b><small>${esc(pd(p.date).toLocaleDateString('es-ES',{weekday:'short'}))} · ${esc(pd(p.date).toLocaleDateString('es-ES',{month:'short'}))}</small></div><div><strong>${esc(pTitle(p))}</strong><small>${nEj(exCount(p))}${minOf(p)?' · '+minOf(p)+' min':''}</small></div></button>`).join('')}</div>`
-    :'<p class="mut" style="margin:0">No tienes entrenamientos planificados. Prepara uno en Inicio y pulsa «Guardar para ese día», o toca un día del calendario.</p>'}
+    +`<button type="button" class="soft wide" style="margin-top:14px" data-newp="${sel}">+ Planificar entrenamiento este día</button>`
+    +(MD.length?'':`<button type="button" class="wide" style="margin-top:8px" data-nm="${sel}">+ Añadir partido este día</button>`);
+  const up=[...PLN.filter(p=>p.date>=today()).map(p=>({d:p.date,c:p.created||0,t:pTitle(p),s:nEj(exCount(p))+(minOf(p)?' · '+minOf(p)+' min':'')})),...MS.filter(m=>m.date>=today()).map(m=>({d:m.date,c:-1,t:'Partido vs '+(m.rival||'rival por definir'),s:(m.hora?'Quedada '+m.hora:'Hora por confirmar')+(m.lugar?' · '+m.lugar:''),m:1}))].sort((a,b)=>a.d.localeCompare(b.d)||a.c-b.c).slice(0,12);
+  H('#cal-up').h=up.length?`<div class="upl">${up.map(p=>`<button type="button" data-goto="${esc(p.d)}"${p.m?' class="um"':''}><div class="day"><b>${pd(p.d).getDate()}</b><small>${esc(pd(p.d).toLocaleDateString('es-ES',{weekday:'short'}))} · ${esc(pd(p.d).toLocaleDateString('es-ES',{month:'short'}))}</small></div><div><strong>${esc(p.t)}</strong><small>${esc(p.s)}</small></div></button>`).join('')}</div>`
+    :'<p class="mut" style="margin:0">No tienes nada planificado. Prepara un entrenamiento en Inicio o guarda un partido en Partidos, o toca un día del calendario.</p>'}
 const calGo=dm=>{const n=new Date();S.cal=S.cal||{};let y=S.cal.y??n.getFullYear(),m=(S.cal.m??n.getMonth())+dm;if(m<0){m=11;y--}if(m>11){m=0;y++}S.cal.y=y;S.cal.m=m;calendar();snap()};
 $('#cal-prev').onclick=()=>calGo(-1);$('#cal-next').onclick=()=>calGo(1);
 $('#cal-today').onclick=()=>{S.cal={sel:today()};calendar();snap()};
@@ -1505,6 +1536,7 @@ $('#cal-day').addEventListener('click',async e=>{const t=e.target;
   if(t.dataset.newp){guard(t,()=>newPlanOn(t.dataset.newp));return}
   if(t.dataset.sd){tab('ses');setTimeout(()=>{const d=$(`#list details[data-id="${CSS.escape(t.dataset.sd)}"]`);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}},50);return}
   if(t.dataset.md){openMatch(t.dataset.md);tab('ali');return}
+  if(t.dataset.nm){openMatch(t.dataset.nm);tab('ali');toast('Pulsa «Guardar partido». Lo demás puedes rellenarlo después');return}
   const pa=t.dataset.pa,w=t.closest('[data-plan]');if(!pa||!w||pa==='date')return;const p=PLN.find(x=>x.id===w.dataset.plan);if(!p)return;
   if(pa==='open'){if(S.draft.planId===p.id&&S.draft.phase==='plan'){tab('hoy');return}guard(t,()=>loadPlan(p))}
   if(pa==='move'){const m=w.querySelector('.mv');m.hidden=!m.hidden;if(!m.hidden)m.querySelector('input').focus()}
