@@ -17,7 +17,7 @@ h2{font-size:19px}h3{font-size:17px}h4{font-size:15px}
 .app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
 .side{background:var(--side);color:#fff;padding:14px 10px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
 .brand{display:flex;gap:10px;align-items:center;padding:6px 8px 16px;border-bottom:1px solid #ffffff2e;margin-bottom:10px}
-.logo{width:42px;height:51px;flex:none;filter:drop-shadow(0 2px 3px #0000004d)}.side .logo svg{width:100%;height:100%;display:block;fill:initial;stroke:none}
+.logo{width:44px;height:44px;flex:none;filter:drop-shadow(0 3px 6px #00000059)}.side .logo svg{width:100%;height:100%;display:block;fill:initial;stroke:none}
 .brand small{color:#fff}.att p{grid-column:1/-1}
 .brand b{display:block;font-size:17px;font-weight:800;letter-spacing:.01em}.brand small{display:block;font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side nav{display:flex;flex-direction:column;gap:2px}
@@ -30,7 +30,7 @@ h2{font-size:19px}h3{font-size:17px}h4{font-size:15px}
 .top{background:var(--card);border-bottom:1px solid var(--line);padding:0 24px;min-height:60px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
 .top h1{font-size:20px}
 .content{padding:24px;max-width:1240px}
-@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{position:sticky;height:auto;flex-direction:row;align-items:center;padding:8px 10px;z-index:6;gap:6px}.brand{border:0;margin:0;padding:0 4px 0 0}.brand div:last-child{display:none}.logo{width:32px;height:39px}.side nav{flex-direction:row;overflow-x:auto;gap:2px}.side nav button{flex:none;padding:0 10px;gap:6px;font-size:14px}.side hr,#sync{display:none}.top{position:static;padding:0 16px}.content{padding:16px}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{position:sticky;height:auto;flex-direction:row;align-items:center;padding:8px 10px;z-index:6;gap:6px}.brand{border:0;margin:0;padding:0 4px 0 0}.brand div:last-child{display:none}.logo{width:36px;height:36px}.side nav{flex-direction:row;overflow-x:auto;gap:2px}.side nav button{flex:none;padding:0 10px;gap:6px;font-size:14px}.side hr,#sync{display:none}.top{position:static;padding:0 16px}.content{padding:16px}}
 section.pane{display:none}section.pane.on{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .inset{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px}
@@ -308,29 +308,11 @@ table.mt,table.mx{border-collapse:collapse;width:100%;font-size:14px}
 <body>
 <div class="app">
 <aside class="side">
-  <div class="brand"><div class="logo"><svg viewBox="86 54 340 414" aria-hidden="true"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef4650"/><stop offset=".55" stop-color="#d42833"/><stop offset="1" stop-color="#9e1019"/></linearGradient>
-<radialGradient id="lggl" cx=".28" cy=".18" r=".95"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<linearGradient id="lggd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#e8b740"/><stop offset="1" stop-color="#b8841c"/></linearGradient>
-<linearGradient id="lgsw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eceef2"/></linearGradient>
-<clipPath id="lgin"><path d="M256 92l128 36v110c0 88-56 146-128 180-72-34-128-92-128-180V128z"/></clipPath>
-<filter id="lgds" x="-25%" y="-20%" width="150%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#4a0006" flood-opacity=".4"/></filter>
-<filter id="lgbs" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".3"/></filter></defs>
-
-<g filter="url(#lgds)">
- <path d="M256 58l164 46v136c0 112-73 182-164 222-91-40-164-110-164-222V104z" fill="url(#lggd)"/>
- <path d="M256 72l150 42v126c0 102-66 166-150 204-84-38-150-102-150-204V114z" fill="url(#lgsw)"/>
-</g>
-<g clip-path="url(#lgin)">
- <rect x="100" y="80" width="312" height="400" fill="#fff"/>
- <g fill="#fbe3e5"><rect x="128" y="200" width="19" height="260"/><rect x="166" y="200" width="19" height="260"/><rect x="204" y="200" width="19" height="260"/><rect x="242" y="200" width="19" height="260"/><rect x="280" y="200" width="19" height="260"/><rect x="318" y="200" width="19" height="260"/><rect x="356" y="200" width="19" height="260"/></g>
- <rect x="100" y="80" width="312" height="118" fill="#e2333d"/>
- <rect x="100" y="198" width="312" height="7" fill="url(#lggd)"/>
- <path d="M206 182V112h22l28 38 28-38h22v70h-21v-38l-29 38-29-38v38z" fill="#fff"/>
- <g fill="url(#lggd)"><polygon points="166.0,135.0 169.4,143.3 178.4,144.0 171.6,149.8 173.6,158.5 166.0,153.8 158.4,158.5 160.4,149.8 153.6,144.0 162.6,143.3"/><polygon points="346.0,135.0 349.4,143.3 358.4,144.0 351.6,149.8 353.6,158.5 346.0,153.8 338.4,158.5 340.4,149.8 333.6,144.0 342.6,143.3"/></g>
-</g>
-<path d="M256 92l128 36v110c0 88-56 146-128 180-72-34-128-92-128-180V128z" fill="none" stroke="#e2333d" stroke-width="7"/>
-<g transform="translate(256 302)" filter="url(#lgbs)"><circle r="74" fill="#fff"/><polygon points="0.00,-48.84 -28.27,-68.39 -12.54,-72.93 12.54,-72.93 28.27,-68.39" fill="#1d1d21"/><polygon points="46.45,-15.09 56.30,-48.02 65.49,-34.46 73.24,-10.61 73.78,5.75" fill="#1d1d21"/><polygon points="28.71,39.51 63.07,38.71 53.01,51.63 32.72,66.37 17.33,71.94" fill="#1d1d21"/><polygon points="-28.71,39.51 -17.33,71.94 -32.72,66.37 -53.01,51.63 -63.07,38.71" fill="#1d1d21"/><polygon points="-46.45,-15.09 -73.78,5.75 -73.24,-10.61 -65.49,-34.46 -56.30,-48.02" fill="#1d1d21"/><polygon points="0.00,-26.64 25.34,-8.23 15.66,21.55 -15.66,21.55 -25.34,-8.23" fill="#1d1d21"/><path d="M0.00 -26.64L0.00 -48.84M25.34 -8.23L46.45 -15.09M15.66 21.55L28.71 39.51M-15.66 21.55L-28.71 39.51M-25.34 -8.23L-46.45 -15.09" stroke="#1d1d21" stroke-width="3" fill="none"/><circle r="74" fill="none" stroke="#1d1d21" stroke-width="4.199999999999999"/></g>
-</svg></div><div><b>Míster</b><small id="tname">Mi equipo</small></div></div>
+  <div class="brand"><div class="logo"><svg aria-hidden="true" viewBox="0 0 512 512"><defs><linearGradient id="lgc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0d0d10"/></linearGradient><linearGradient id="lgcr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a63"/><stop offset="1" stop-color="#c41f2a"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lgc)"/>
+<ellipse cx="256" cy="262" rx="196" ry="86" fill="none" stroke="url(#lgcr)" stroke-width="7" transform="rotate(-22 256 262)" stroke-dasharray="560 60" stroke-dashoffset="120"/>
+<path d="M140 356V156h50l66 92 66-92h50v200h-52V246l-64 88-64-88v110z" fill="#fff"/>
+<g transform="translate(420 176)"><circle r="30" fill="#fff"/><polygon points="0.00,-19.80 -11.46,-27.72 -5.08,-29.57 5.08,-29.57 11.46,-27.72" fill="#0d0d10"/><polygon points="18.83,-6.12 22.83,-19.47 26.55,-13.97 29.69,-4.30 29.91,2.33" fill="#0d0d10"/><polygon points="11.64,16.02 25.57,15.69 21.49,20.93 13.27,26.91 7.02,29.17" fill="#0d0d10"/><polygon points="-11.64,16.02 -7.02,29.17 -13.27,26.91 -21.49,20.93 -25.57,15.69" fill="#0d0d10"/><polygon points="-18.83,-6.12 -29.91,2.33 -29.69,-4.30 -26.55,-13.97 -22.83,-19.47" fill="#0d0d10"/><polygon points="0.00,-10.80 10.27,-3.34 6.35,8.74 -6.35,8.74 -10.27,-3.34" fill="#0d0d10"/><path d="M0.00 -10.80L0.00 -19.80M10.27 -3.34L18.83 -6.12M6.35 8.74L11.64 16.02M-6.35 8.74L-11.64 16.02M-10.27 -3.34L-18.83 -6.12" stroke="#0d0d10" stroke-width="1.6" fill="none"/><circle r="30" fill="none" stroke="#0d0d10" stroke-width="2.2399999999999998"/></g>
+<path d="M78 330a196 86 -22 0 0 40 34" fill="none" stroke="url(#lgcr)" stroke-width="7" opacity="0"/></svg></div><div><b>Míster</b><small id="tname">Mi equipo</small></div></div>
   <nav role="tablist" aria-label="Secciones"><button role="tab" data-tab="hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span>Inicio</span></button><button role="tab" data-tab="ses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3H8zM6 6H4v15h16V6h-2M8 12h8M8 16h5"/></svg><span>Sesiones</span></button><button role="tab" data-tab="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendario</span></button><button role="tab" data-tab="lib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg><span>Biblioteca</span></button><button role="tab" data-tab="ali"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM12 5v14M12 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5M3 9h3v6H3M21 9h-3v6h3"/></svg><span>Partidos</span></button><button role="tab" data-tab="min"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M12 7v5l3 2"/></svg><span>Minutos</span></button><button role="tab" data-tab="eq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14c2.4.6 4 2.8 4 6"/></svg><span>Equipo</span></button><hr><button role="tab" data-tab="ia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Ayudante IA</span></button></nav>
   <div id="sync">Conectando…</div>
 </aside>
