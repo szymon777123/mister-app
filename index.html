@@ -586,11 +586,23 @@ section.pane.on{animation:paneIn var(--t2) var(--ease)}
 .pzrow2{display:flex;gap:6px}.pzrow2 button{flex:1;margin-top:10px;padding:0 8px}
 @media(min-width:1000px){.pztray{flex-wrap:wrap;overflow:visible}.pztray button{min-width:0;flex:1 1 56px;max-width:84px}}
 #pz-mod{display:flex;margin-bottom:8px}#pz-mod button{flex:1;padding:0 6px}
+.pzsteps{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.pzsl{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);font-weight:650}
+.pzsn{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--soft);overflow-x:auto;max-width:100%;scrollbar-width:none}.pzsn::-webkit-scrollbar{display:none}
+.pzsn button{min-width:32px;min-height:0;height:30px;padding:0 8px;border:0;border-radius:8px;background:none;font-weight:650;color:var(--mut);font-variant-numeric:tabular-nums;flex:none;transition:background var(--t1),color var(--t1)}
+.pzsn button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.08),0 0 0 1px var(--line)}
+.pzsn .pzsa{color:var(--ink2);font-weight:600;padding:0 10px}
+.pzsteps.playing .pzsn button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:none}
+.pzsteps .pzplay{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 15px}.pzplay svg{width:13px;height:13px;fill:currentColor;flex:none}
+.pzsteps .pzslow{min-height:36px;padding:0 12px}.pzsteps .pzslow[aria-pressed=true]{border-color:var(--ink);color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.pzsdel{width:36px;height:36px;min-height:0!important;padding:0!important;display:grid;place-items:center}.pzsdel svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pzsh{font-size:12.5px;color:var(--mut)}
 .pzw.full{position:fixed;inset:0;z-index:60;background:var(--bg);padding:12px;display:flex;flex-direction:column}
 .pzw.full .pzbar{margin-bottom:10px}.pzw.full .pzopt{display:none}.pzw.full .pzmain{flex:1;min-height:0}.pzw.full .pzst{height:100%;align-items:center}
 body.pzfull{overflow:hidden}
 @media(max-width:999px){.pzmain{flex-direction:column;align-items:stretch}.pzopt{width:auto;position:static}}
-@media(max-width:699px){.pzpop{width:min(250px,calc(100% - 8px))}.pztray button{min-width:58px;height:54px}.pzbar{gap:8px}.pzt{max-width:100%;overflow-x:auto;scrollbar-width:none}.pzt::-webkit-scrollbar{display:none}.pzt button{flex:none;padding:0 10px}.pzt button span{display:none}.pzt button[aria-pressed=true] span{display:inline}
+@media(max-width:699px){.pzsl{display:none}.pzsteps{gap:6px;flex-wrap:nowrap}.pzsteps .pzplay{padding:0;width:44px;justify-content:center;font-size:0;gap:0;margin-left:auto}.pzplay svg{width:15px;height:15px}.pzsteps .pzslow{padding:0 10px}.pzsn{flex:0 1 auto;min-width:0}.pzsh{font-size:12px}
+  .pzpop{width:min(250px,calc(100% - 8px))}.pztray button{min-width:58px;height:54px}.pzbar{gap:8px}.pzt{max-width:100%;overflow-x:auto;scrollbar-width:none}.pzt::-webkit-scrollbar{display:none}.pzt button{flex:none;padding:0 10px}.pzt button span{display:none}.pzt button[aria-pressed=true] span{display:inline}
   .pzact{margin-left:0}.pzact .pri span{display:none}.pzact .pri{padding:0 12px}.pzw.full .pzact .pri span{display:inline}}
 
 /* bienvenida */
@@ -1035,6 +1047,7 @@ details.attd summary::after{margin-left:6px}
       </div>
     </div>
     <div class="pztray" id="pz-tray" role="group" aria-label="Añadir fichas"></div>
+    <div class="pzsteps" id="pz-steps" role="group" aria-label="Pasos de la jugada"></div>
     <p class="pzth" id="pz-th"></p>
     <div class="pzmain">
       <div class="pzst" id="pzst"><svg id="pzsvg" role="img" aria-label="Pizarra táctica"></svg><div class="pzpop" id="pz-pop" hidden></div></div>
@@ -1943,11 +1956,13 @@ async function cmSend(ex){const c=clone(ex);['id','cmId','libId'].forEach(k=>del
 
 /* ---------- pizarra táctica ---------- */
 const PZK='mister.pz',PZC=['#ffffff','#ffd21f','#1d1d21','#e2333d'];
-let PZ=null,PZHZ=false,pzH=[],pzD=null,pzRO=null,PZS=-1,PZSNAP=null;
+let PZ=null,PZHZ=false,pzH=[],pzD=null,pzRO=null,PZS=-1,PZSNAP=null,PZPLAY=null;
 const PZA=[['us','Jugador','p','#e2333d'],['them','Rival','p','#1f6fe5'],['gk','Portero','p','#1fa463'],['jok','Comodín','p','#ffd21f'],0,['ball','Balón','m'],['balls','Balones','m'],['cone','Cono','m'],['marker','Seta','m'],['pole','Pica','m'],['ring','Aro','m'],['hurdle','Valla','m'],['ladder','Escalera','m'],['dummy','Maniquí','m'],['mini','Miniportería','m'],['goal','Portería','m'],['flag','Banderín','m'],0,['zone','Zona','a'],['txt','Texto','txt']];
 const PZP=[['#e2333d','Mi equipo'],['#1f6fe5','Rival'],['#1fa463','Portero'],['#ffd21f','Comodín'],['#ffffff','Blanco'],['#1d1d21','Negro']];
 const pzMod=()=>PZ&&SYS[PZ.mod]?PZ.mod:defMod(),pzBg=()=>{const m=pzMod();return PZ.fk==='half'&&m!=='F5'?'medio_sup':m==='F5'?'sala':m==='F11'?'campo_v':'f7'};
-function pzStore(){try{localStorage.setItem(PZK,JSON.stringify(PZ))}catch{}}
+function pzStore(){try{localStorage.setItem(PZK,JSON.stringify({...PZ,items:undefined}))}catch{}}
+const pzU=()=>PZ.items.forEach(it=>{if(!it.u)it.u=newId()});
+const pzSnap=()=>JSON.stringify({s:PZ.steps,c:PZ.cur});
 function pzLus(){const t=today(),R=[],nx=MS.filter(m=>m.date>=t).sort((a,b)=>a.date.localeCompare(b.date)),pv=MS.filter(m=>m.date<t).sort((a,b)=>b.date.localeCompare(a.date));
   for(const m of [...nx,...pv]){const L=Array.isArray(m.lu)?m.lu:[];L.forEach((l,pi)=>{const f=l&&fixForm(l.form),F=f&&FORMS[f];if(!F)return;const ps=F.map((_,i)=>plName(l.slots&&l.slots[i]));if(ps.filter(Boolean).length<3)return;
     R.push({key:m.id+':'+pi,form:f,ps,m,lab:`${cap(pd(m.date).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}))}${m.rival?' vs '+m.rival:''}${L.length>1?' · '+(pi+1)+'ª parte':''}`})})}
@@ -1959,15 +1974,20 @@ function pzPlace(){const L=pzLu();if(L){PZ.mod=modOf(L.form);PZ.us=L.form}const 
   const lu=L&&L.form===PZ.us?L.ps:null;
   FORMS[PZ.us].forEach(([fx,fy],i)=>{if(half&&i===0)return;const y=half?H*(.32+(fy-22)/54*.5):H*(.56+(fy-22)/68*.39),p=lu&&lu[i],it={t:'p',x:X(fx),y:r1(y),c:'#e2333d',n:p?String(p.num||p.name[0]):String(i+1)};if(p){it.lb=p.name.split(' ')[0];it.pid=p.id}It.push(it)});
   if(PZ.them)FORMS[PZ.them].forEach(([fx,fy],i)=>{const y=half?H*(.05+(90-fy)/68*.55):H-H*(.56+(fy-22)/68*.39);It.push({t:'p',x:X(100-fx),y:r1(y),c:'#1f6fe5',n:String(i+1)})});
-  It.push({t:'m',k:'ball',x:r1(W/2+4),y:r1(half?H*.6:H/2),r:0});PZ.items=It}
+  It.push({t:'m',k:'ball',x:r1(W/2+4),y:r1(half?H*.6:H/2),r:0});PZ.items=It;PZ.steps=[It];PZ.cur=0;pzU()}
 function pzInit(){if(PZ)return;try{PZ=JSON.parse(localStorage.getItem(PZK)||'null')}catch{}
-  if(!PZ||!Array.isArray(PZ.items)){PZ={fk:'full',us:firstOf(pzMod()),them:firstOf(pzMod()),names:false,tool:'mv',col:'#ffffff',items:[]};pzPlace()}
+  if(PZ&&!Array.isArray(PZ.steps)&&Array.isArray(PZ.items)){PZ.steps=[PZ.items];PZ.cur=0}
+  if(!PZ||!Array.isArray(PZ.steps)||!PZ.steps.length){PZ={fk:'full',us:firstOf(pzMod()),them:firstOf(pzMod()),tool:'mv',col:'#ffffff'};pzPlace()}
+  PZ.cur=Math.max(0,Math.min(PZ.steps.length-1,+PZ.cur||0));PZ.items=PZ.steps[PZ.cur];pzU();
   if(PZ.names&&!PZ.lu){const f=pzLus()[0];if(f)PZ.lu=f.key}delete PZ.names;if(!PZ.add)PZ.add='us';
   if(PZ.bg!==pzBg()){pzPlace()}pzStore()}
 const pzRot=(it,H)=>{const c={...it};if(it.t==='m'&&/goal|mini|ladder|hurdle/.test(it.k))c.r=(+it.r||0)+90;if('x' in it){c.x=r1(H-it.y);c.y=it.x}if('x1' in it){c.x1=r1(H-it.y1);c.y1=it.x1;c.x2=r1(H-it.y2);c.y2=it.x2}if(it.pts)c.pts=it.pts.map(([x,y])=>[r1(H-y),x]);return c};
 function pzDraw(){const sv=$('#pzsvg'),b=BGS[PZ.bg],W=b.w,H=b.h,bg=bgSVG(PZ.bg).s;
   sv.setAttribute('viewBox',PZHZ?`0 0 ${H} ${W}`:`0 0 ${W} ${H}`);
-  sv.innerHTML=(PZHZ?`<g transform="translate(${H} 0) rotate(90)">${bg}</g>`:bg)+zs(PZHZ?PZ.items.map(it=>pzRot(it,H)):PZ.items);
+  pzU();const rot=a=>PZHZ?a.map(it=>pzRot(it,H)):a;let gh='';
+  if(PZ.cur>0){const M=new Map(PZ.items.map(it=>[it.u,it])),G=[],T=[];PZ.steps[PZ.cur-1].forEach(o=>{const n=M.get(o.u);if(n&&(o.t==='p'||o.t==='m')&&Math.hypot(n.x-o.x,n.y-o.y)>1.5){G.push(o);T.push({t:'l',k:'line',c:'#ffffff',w:.32,x1:o.x,y1:o.y,x2:n.x,y2:n.y})}});
+    if(G.length)gh=`<g opacity=".34" pointer-events="none">${rot([...T,...G]).map(it=>itemSVG(it,-1)).join('')}</g>`}
+  sv.innerHTML=(PZHZ?`<g transform="translate(${H} 0) rotate(90)">${bg}</g>`:bg)+`<g id="pzit">${gh}${zs(rot(PZ.items))}</g>`;
   sv.dataset.t=PZ.tool;$('#pz-undo').disabled=!pzH.length;$('#pz-wipe').disabled=!PZ.items.some(it=>it.t==='l'||it.t==='f'||it.t==='a')}
 function pzFit(){if(!PZ||S.tab!=='piz')return;const st=$('#pzst'),sv=$('#pzsvg'),b=BGS[PZ.bg],full=$('#pzw').classList.contains('full'),
     aw=st.clientWidth,ah=Math.max(300,full?st.clientHeight:innerHeight-(st.getBoundingClientRect().top+scrollY)-24),
@@ -1983,6 +2003,11 @@ function pzUI(){const m=pzMod(),L=pzLu();
   const A=PZA.find(a=>a&&a[0]===PZ.add),pl=PZ.tool==='add'&&/^pl:/.test(PZ.add)?plName(PZ.add.slice(3)):null;
   $('#pz-th').innerHTML=PZ.tool==='add'?(pl?`Toca el campo para colocar a <b>${esc(pl.name)}</b>.`:PZ.add==='zone'?'Arrastra sobre el campo para marcar una <b>zona</b>.':A?`Toca el campo para añadir: <b>${A[1]}</b>. Puedes poner varios seguidos.`:''):PZ.tool==='mv'?'Toca una ficha para editarla · arrástrala para moverla · elige arriba qué añadir.':PZ.tool==='del'?'Toca lo que quieras quitar.':'Dibuja sobre el campo.';
   $$('#pz-mod [data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  const n=PZ.steps.length,ply=!!PZPLAY;$('#pz-steps').classList.toggle('playing',ply);
+  H('#pz-steps').h=`<span class="pzsl">Jugada</span><div class="pzsn">${PZ.steps.map((_,i)=>`<button type="button" data-st="${i}" aria-pressed="${i===PZ.cur}" aria-label="Paso ${i+1}">${i+1}</button>`).join('')}<button type="button" data-st="add" class="pzsa" title="Añadir un paso">+ Paso</button></div>`+
+    (n>1?`<button type="button" class="pzsdel" data-st="del" title="Quitar el paso ${PZ.cur+1}" aria-label="Quitar el paso ${PZ.cur+1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5"/></svg></button><button type="button" class="pzslow" data-st="slow" aria-pressed="${!!PZ.slow}">Lento</button><button type="button" class="pri pzplay" data-st="play" aria-label="${ply?'Parar':'Reproducir'}">${ply?'<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1"/></svg>Parar':'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>Reproducir'}</button>`
+      :`<span class="pzsh">Pulsa «+ Paso» y mueve las fichas: la jugada se anima sola.</span>`);
+  if(PZ.tool==='mv'&&PZ.cur>0)$('#pz-th').innerHTML=`<b>Paso ${PZ.cur+1}:</b> arrastra las fichas a donde van. La sombra marca dónde estaban en el paso ${PZ.cur}.`;
   const on=new Set(PZ.items.map(it=>it.pid).filter(Boolean));
   H('#pz-pl').h=[...PL].sort((a,b)=>(+a.num||99)-(+b.num||99)).map(p=>`<button type="button" data-pl="${esc(p.id)}" class="${on.has(p.id)?'on':''}" aria-pressed="${PZ.tool==='add'&&PZ.add==='pl:'+p.id}" title="${on.has(p.id)?'Ya está en el campo':'Colocar en el campo'}"><b>${esc(String(p.num||p.name[0]))}</b>${esc(p.name.split(' ')[0])}</button>`).join('');
   $('#pz-plh').textContent=PL.length?'Toca un jugador y luego el campo para colocarlo.':'Añade jugadores en Equipo y podrás ponerlos aquí con su nombre.';
@@ -1997,10 +2022,10 @@ function pzUI(){const m=pzMod(),L=pzLu();
 function pzShow(){pzInit();pzClose();if(PZ.bg!==pzBg()){pzPlace();pzStore()}pzUI();pzDraw();requestAnimationFrame(pzFit);
   if(!pzRO&&'ResizeObserver' in window){pzRO=new ResizeObserver(()=>pzFit());pzRO.observe($('#pzst'))}}
 addEventListener('resize',()=>pzFit());
-const pzPush=()=>{pzH.push(JSON.stringify(PZ.items));if(pzH.length>80)pzH.shift()};
+const pzPush=()=>{pzH.push(pzSnap());if(pzH.length>80)pzH.shift()};
 function pzPt(e){const sv=$('#pzsvg'),m=sv.getScreenCTM(),b=BGS[PZ.bg];let p={x:0,y:0};if(m){const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());p={x:q.x,y:q.y}}
   return PZHZ?{x:r1(p.y),y:r1(b.h-p.x)}:{x:r1(p.x),y:r1(p.y)}}
-$('#pzsvg').addEventListener('pointerdown',e=>{if(!PZ||e.button>0)return;e.preventDefault();const P=pzPt(e),tg=e.target.closest('[data-i]'),t=PZ.tool,sv=$('#pzsvg');
+$('#pzsvg').addEventListener('pointerdown',e=>{if(!PZ||e.button>0)return;e.preventDefault();if(PZPLAY){pzStop();return}const P=pzPt(e),tg=e.target.closest('[data-i]'),t=PZ.tool,sv=$('#pzsvg');
   const was=!$('#pz-pop').hidden;pzClose();
   if(t==='mv'){if(!tg)return;pzPush();pzD={i:+tg.dataset.i,x:P.x,y:P.y,mv:0,was:was&&PZS===+tg.dataset.i};sv.setPointerCapture(e.pointerId);return}
   if(t==='add'){const k=PZ.add||'us',A=PZA.find(a=>a&&a[0]===k),pl=/^pl:/.test(k)?plName(k.slice(3)):null;pzPush();
@@ -2021,9 +2046,9 @@ function pzEnd(){if(!pzD)return;const d=pzD;pzD=null;
   if(d.nw!=null){const it=PZ.items[d.nw],L=it.t==='f'?it.pts.length:Math.hypot(it.x2-it.x1,it.y2-it.y1);if((it.t==='f'&&L<3)||(it.t!=='f'&&L<2.5)){PZ.items.splice(d.nw,1);pzH.pop()}}
   else if(!d.mv){pzH.pop();if(!d.was)pzPop(d.i)}
   pzDraw();pzStore();if(d.txt)pzPop(d.i,1);if(PZ.tool!=='add'||d.nw!=null)pzUI()}
-function pzClose(){const pp=$('#pz-pop');if(!pp||pp.hidden)return;pp.hidden=true;PZSNAP=null}
+function pzClose(){if(PZPLAY)pzStop();const pp=$('#pz-pop');if(!pp||pp.hidden)return;pp.hidden=true;PZSNAP=null}
 const pzChg=()=>{if(PZSNAP){pzH.push(PZSNAP);if(pzH.length>80)pzH.shift();PZSNAP=null}};
-function pzPop(i,focus){const it=PZ.items[i],pp=$('#pz-pop');if(!it)return;PZS=i;PZSNAP=JSON.stringify(PZ.items);
+function pzPop(i,focus){const it=PZ.items[i],pp=$('#pz-pop');if(!it)return;PZS=i;PZSNAP=pzSnap();
   const sw=(L,cur)=>`<div class="pc">${L.map(([c,n])=>`<button type="button" data-pc="${c}" style="--c:${c}" aria-pressed="${okC(cur)===okC(c)}" title="${n}" aria-label="${n}"></button>`).join('')}</div>`,PC=PZC.map(c=>[c,'Color']);
   let h='';
   if(it.t==='p')h=`<h5>Jugador</h5><div class="pr"><input id="pp-n" value="${esc(it.n||'')}" maxlength="3" placeholder="Nº" aria-label="Número" inputmode="text" autocomplete="off"><input id="pp-lb" value="${esc(it.lb||'')}" maxlength="14" placeholder="Nombre (opcional)" aria-label="Nombre" autocomplete="off"></div>${sw(PZP,it.c)}`;
@@ -2055,18 +2080,47 @@ $('#pz-pl').onclick=e=>{const b=e.target.closest('[data-pl]');if(!b)return;pzClo
   const k='pl:'+p.id;if(PZ.tool==='add'&&PZ.add===k){PZ.tool='mv';PZ.add='us'}else{PZ.tool='add';PZ.add=k}pzUI();pzDraw();pzStore();if(PZ.tool==='add'&&innerWidth<1000)$('#pzst').scrollIntoView({behavior:'smooth',block:'center'})};
 $('#pz-mod').onclick=e=>{const b=e.target.closest('[data-m]');if(!b||b.dataset.m===pzMod())return;PZ.mod=b.dataset.m;const L=pzLu();if(L&&modOf(L.form)!==PZ.mod)PZ.lu='';pzRe()};
 $('#pz-lu').onchange=e=>{PZ.lu=e.target.value;pzRe(PZ.lu?'Alineación cargada':'')};
-$('#pz-clear').onclick=()=>{pzClose();pzPush();PZ.items=[];pzDraw();pzStore();pzUI();toast('Campo vacío: añade las fichas que quieras')};
+$('#pz-steps').onclick=e=>{const b=e.target.closest('[data-st]');if(!b)return;const a=b.dataset.st;
+  if(a==='play'){pzPlay();return}pzClose();
+  if(a==='add'){pzPush();pzU();const nx=clone(PZ.items).filter(it=>it.t!=='l'&&it.t!=='f');PZ.steps.splice(PZ.cur+1,0,nx);PZ.cur++;PZ.items=PZ.steps[PZ.cur];PZ.tool='mv';toast(`Paso ${PZ.cur+1}: mueve las fichas a su nueva posición`)}
+  else if(a==='del'){if(PZ.steps.length<2)return;pzPush();PZ.steps.splice(PZ.cur,1);PZ.cur=Math.min(PZ.cur,PZ.steps.length-1);PZ.items=PZ.steps[PZ.cur];toast('Paso quitado · puedes deshacerlo')}
+  else if(a==='slow')PZ.slow=!PZ.slow;
+  else{PZ.cur=+a;PZ.items=PZ.steps[PZ.cur]}
+  pzUI();pzDraw();pzStore()};
+const pzEase=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,pzCl=v=>Math.max(0,Math.min(1,v));
+function pzAlong(P,e){let L=0;const d=[0];for(let i=1;i<P.length;i++){L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);d.push(L)}const g=e*L;let i=1;while(i<P.length-1&&d[i]<g)i++;const s=d[i]-d[i-1]||1,f=(g-d[i-1])/s;return[P[i-1][0]+(P[i][0]-P[i-1][0])*f,P[i-1][1]+(P[i][1]-P[i-1][1])*f]}
+function pzFrame(k,t){const A=PZ.steps[k],B=PZ.steps[k+1],e=pzEase(t),MB=new Map(B.map(it=>[it.u,it])),SA=new Set(A.map(it=>it.u)),out=[],F=A.filter(it=>it.t==='f'&&it.pts&&it.pts.length>2),dr=it=>it.t==='l'||it.t==='f',L=(a,b)=>a+(b-a)*e;
+  A.forEach(a=>{const b=MB.get(a.u);if(!b||dr(a)||a.t!==b.t){out.push({...a,_o:dr(a)?1-pzCl((t-.55)/.45):1-e});return}const c={...b};
+    if('x' in a){const f=F.find(f=>Math.hypot(f.pts[0][0]-a.x,f.pts[0][1]-a.y)<6&&Math.hypot(f.pts[f.pts.length-1][0]-b.x,f.pts[f.pts.length-1][1]-b.y)<7);
+      if(f){const q=pzAlong(f.pts,e);c.x=q[0]+(a.x-f.pts[0][0])*(1-e);c.y=q[1]+(a.y-f.pts[0][1])*(1-e)}else{c.x=L(a.x,b.x);c.y=L(a.y,b.y)}
+      c.z=L(+a.z||1,+b.z||1);c.r=L(+a.r||0,+b.r||0)}
+    else if('x1' in a)['x1','y1','x2','y2'].forEach(q=>c[q]=L(a[q],b[q]));
+    out.push(c)});
+  B.forEach(b=>{if(!SA.has(b.u)||dr(b))out.push({...b,_o:dr(b)?pzCl((t-.9)/.1):e})});
+  const H=BGS[PZ.bg].h,R=PZHZ?out.map(it=>pzRot(it,H)):out;
+  const s=R.map((it,i)=>[it,i]).sort((a,b)=>(ZO[a[0].t]??5)-(ZO[b[0].t]??5)).map(([it])=>{const g=itemSVG(it,-1);return it._o!=null&&it._o<1?(it._o<=0?'':`<g opacity="${f2(it._o)}">${g}</g>`):g}).join('');
+  const g=$('#pzit');if(g)g.innerHTML=s}
+function pzPlay(){if(PZPLAY){pzStop();return}if(PZ.steps.length<2)return;pzClose();pzU();
+  const N=PZ.steps.length,sp=PZ.slow?2100:1150,hold=500,seg=sp+hold,total=hold+(N-1)*seg;let t0=null,shown=-1;
+  PZPLAY={raf:0};PZ.cur=0;PZ.items=PZ.steps[0];pzUI();pzDraw();
+  const tick=ts=>{if(!PZPLAY)return;if(t0==null)t0=ts;let e=ts-t0;if(e>=total){pzStop(N-1);return}
+    let k=0,t=0;if(e>=hold){e-=hold;k=Math.floor(e/seg);t=Math.min(1,(e-k*seg)/sp)}
+    pzFrame(k,t);const st=t>=1?k+1:k;if(st!==shown){shown=st;$$('#pz-steps .pzsn [data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===String(st)))}
+    PZPLAY.raf=requestAnimationFrame(tick)};
+  PZPLAY.raf=requestAnimationFrame(tick)}
+function pzStop(end){if(!PZPLAY)return;cancelAnimationFrame(PZPLAY.raf);PZPLAY=null;if(end!=null){PZ.cur=end;PZ.items=PZ.steps[end]}pzUI();pzDraw();pzStore()}
+$('#pz-clear').onclick=()=>{pzClose();pzPush();PZ.items=[];PZ.steps=[PZ.items];PZ.cur=0;pzDraw();pzStore();pzUI();toast('Campo vacío: añade las fichas que quieras')};
 $('#pz-col').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;PZ.col=b.dataset.c;if(PZ.tool==='mv'||PZ.tool==='del')PZ.tool='run';pzUI();pzDraw();pzStore()};
-$('#pz-undo').onclick=()=>{pzClose();if(!pzH.length)return;PZ.items=JSON.parse(pzH.pop());pzDraw();pzStore()};
-$('#pz-wipe').onclick=()=>{pzPush();PZ.items=PZ.items.filter(it=>it.t!=='l'&&it.t!=='f'&&it.t!=='a');pzDraw();pzStore();toast('Flechas y trazos borrados')};
-function pzRe(msg){pzClose();pzPush();pzPlace();pzUI();pzDraw();pzFit();pzStore();if(msg)toast(msg)}
+$('#pz-undo').onclick=()=>{pzClose();if(!pzH.length)return;const o=JSON.parse(pzH.pop());PZ.steps=o.s;PZ.cur=Math.min(o.c,o.s.length-1);PZ.items=PZ.steps[PZ.cur];pzUI();pzDraw();pzStore()};
+$('#pz-wipe').onclick=()=>{pzPush();PZ.items=PZ.steps[PZ.cur]=PZ.items.filter(it=>it.t!=='l'&&it.t!=='f'&&it.t!=='a');pzDraw();pzStore();toast('Flechas y trazos borrados')};
+function pzRe(msg){pzClose();const had=PZ.steps.length>1;pzPush();pzPlace();pzUI();pzDraw();pzFit();pzStore();if(had)toast('Jugada reiniciada · puedes deshacerlo');else if(msg)toast(msg)}
 $('#pz-fk').onclick=e=>{const b=e.target.closest('[data-fk]');if(!b||b.dataset.fk===PZ.fk)return;PZ.fk=b.dataset.fk;pzRe()};
 $('#pz-us').onchange=e=>{PZ.us=e.target.value;const L=pzLu();if(L&&L.form!==PZ.us)PZ.lu='';pzRe()};
 $('#pz-them').onchange=e=>{PZ.them=e.target.value;pzRe()};
 $('#pz-reset').onclick=()=>pzRe('Fichas colocadas de nuevo');
 $('#pz-save').onclick=async()=>{if(!store){toast('Aún conectando');return}const nm=$('#pz-name').value.trim()||'Pizarra '+pd(today()).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
-  const ex={...blankEx(),id:newId(),name:nm,tags:['pizarra'],intro:'Jugada preparada en la pizarra',draws:[{bg:PZ.bg,items:clone(PZ.items)}],created:Date.now(),updated:Date.now()};
-  try{await store.put('exercises',ex);$('#pz-name').value='';toast(`«${nm}» guardado en tu biblioteca`)}catch{toast('No se pudo guardar')}};
+  const ex={...blankEx(),id:newId(),name:nm,tags:['pizarra'],intro:'Jugada preparada en la pizarra',draws:PZ.steps.map(st=>({bg:PZ.bg,items:clone(st)})),created:Date.now(),updated:Date.now()};
+  try{await store.put('exercises',ex);$('#pz-name').value='';toast(`«${nm}» guardado en tu biblioteca${PZ.steps.length>1?` (${PZ.steps.length} pasos)`:''}`)}catch{toast('No se pudo guardar')}};
 function pzFull(on){const w=$('#pzw');w.classList.toggle('full',on);document.body.classList.toggle('pzfull',on);
   $('#pz-full span').textContent=on?'Salir':'Pantalla completa';
   if(on&&document.fullscreenEnabled&&!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});
@@ -2074,7 +2128,7 @@ function pzFull(on){const w=$('#pzw');w.classList.toggle('full',on);document.bod
   requestAnimationFrame(()=>{pzFit();glideSoon()})}
 $('#pz-full').onclick=()=>pzFull(!$('#pzw').classList.contains('full'));
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#pzw').classList.contains('full'))pzFull(false)});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#pz-pop').hidden){pzClose();return}if($('#pzw').classList.contains('full'))pzFull(false)});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(PZPLAY){pzStop();return}if(!$('#pz-pop').hidden){pzClose();return}if($('#pzw').classList.contains('full'))pzFull(false)});
 document.addEventListener('pointerdown',e=>{if(!$('#pz-pop').hidden&&!e.target.closest('#pz-pop,#pzsvg'))pzClose()},true);
 /* modo administrador: importar lo recibido y publicar comunidad.json */
 function cmAdmin(){if(!ADMIN){H('#cm-admin').h='';return}
