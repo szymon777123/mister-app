@@ -583,6 +583,14 @@ body.pzfull{overflow:hidden}
 @media(max-width:999px){.pzmain{flex-direction:column;align-items:stretch}.pzopt{width:auto;position:static}}
 @media(max-width:699px){.pzbar{gap:8px}.pzt{max-width:100%;overflow-x:auto;scrollbar-width:none}.pzt::-webkit-scrollbar{display:none}.pzt button{flex:none;padding:0 10px}.pzt button span{display:none}.pzt button[aria-pressed=true] span{display:inline}
   .pzact{margin-left:0}.pzact .pri span{display:none}.pzact .pri{padding:0 12px}.pzw.full .pzact .pri span{display:inline}}
+
+/* bienvenida */
+.welc{display:flex;align-items:center;gap:14px;padding:12px 12px 12px 14px;margin-bottom:22px;border:1px solid var(--line);border-radius:var(--r3);background:radial-gradient(120% 160% at 0 0,var(--redbg),transparent 55%),var(--card);box-shadow:var(--e1);animation:paneIn var(--t3) var(--ease)}
+.welc .logo{width:40px;height:40px;filter:drop-shadow(0 2px 5px rgb(0 0 0/.18))}.welc .logo svg{width:100%;height:100%;display:block}
+.welc .wt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.welc .wt b{font-size:15.5px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}.welc .wt span{font-size:13.5px;color:var(--mut);line-height:1.4}.welc .wt span b{font-size:inherit;font-weight:600}
+.welc .wl{display:flex;gap:6px;flex:none}.welc .wl button{min-height:34px;padding:0 13px;font-size:13px;border-radius:999px}
+@media(max-width:699px){.welc{flex-wrap:wrap;gap:10px 12px;align-items:flex-start}.welc .logo{width:34px;height:34px}.welc .wl{width:100%;overflow-x:auto;scrollbar-width:none}.welc .wl::-webkit-scrollbar{display:none}.welc .wl button{flex:none}}
 </style>
 </head>
 <body>
@@ -604,6 +612,11 @@ body.pzfull{overflow:hidden}
 <div class="demo" id="demo" hidden><span class="dt"><i></i><span><b>Equipo de ejemplo.</b> Así se ve Míster con una temporada en marcha. Nada de esto se guarda.</span></span><button type="button" class="pri" id="demo-off">Empezar con mi equipo</button></div>
 
 <section class="pane" id="p-hoy">
+  <div class="welc" id="welc">
+    <div class="logo" aria-hidden="true"></div>
+    <div class="wt"><b>Bienvenido a Míster</b><span id="welc-t">Tu cuaderno de entrenador: entrenamientos, partidos, minutos y pizarra, todo en un sitio.</span></div>
+    <div class="wl" aria-label="Accesos rápidos"><button type="button" data-go="cal">Calendario</button><button type="button" data-go="ali">Partidos</button><button type="button" data-go="piz">Pizarra</button></div>
+  </div>
   <header class="hello">
     <p class="eyebrow" id="hdate"></p>
     <h2 id="hello">Hola, míster</h2>
@@ -967,6 +980,8 @@ const sesSorted=()=>[...SES].sort((a,b)=>b.date.localeCompare(a.date)||(b.create
 /* tabs */
 function tab(t){if(!TITLES[t])t='hoy';const ch=S.tab!==t;S.tab=t;$$('.side [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));$('#ptitle').textContent=TITLES[t];if(ch)scrollTo({top:0});snap();glideSoon();if(t==='piz')pzShow()}
 $$('.side [data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$('#welc .logo').innerHTML=$('.brand .logo').innerHTML.replace(/id="(lg\w+)"/g,'id="$1w"').replace(/url\(#(lg\w+)\)/g,'url(#$1w)');
+$('#welc .wl').onclick=e=>{const b=e.target.closest('[data-go]');if(b)tab(b.dataset.go)};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)tab(g.dataset.go)});
 
 /* header */
@@ -988,7 +1003,7 @@ function header(){
   $('#tname').textContent=T.equipo||'Mi equipo';
   $('#tsub').textContent=[T.equipo,T.cat,T.mod].filter(Boolean).join(' · ');
   $('#hdate').textContent=[new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}),T.equipo,T.cat].filter(Boolean).join(' · ');
-  $('#hello').textContent=greet()+', míster';lede();
+  $('#hello').textContent=greet()+', míster';H('#welc-t').h=T.equipo?`Todo lo de <b>${esc(T.equipo)}</b> en un sitio: entrenamientos, partidos, minutos y pizarra.`:'Tu cuaderno de entrenador: entrenamientos, partidos, minutos y pizarra, todo en un sitio.';lede();
   if(!READY){['#c-next','#c-week','#c-last','#c-mins','#c-lib'].forEach((s,i)=>H(s).h=skel(i%2+1));return}
   /* métricas */
   const n=new Date(),mo=SES.filter(s=>{const d=pd(s.date);return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()}),rr=mo.filter(s=>s.rate);
