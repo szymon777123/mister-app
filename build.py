@@ -6,6 +6,16 @@ import json, os, re, shutil, hashlib
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'docs')
 src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+# La comunidad de partida va dentro de la página (sirve sin conexión y dentro de Claude).
+# Si comunidad.json ha cambiado, se actualiza también la copia de index.html.
+CM = json.load(open(os.path.join(ROOT, 'comunidad.json'), encoding='utf-8'))
+seed = '<script type="application/json" id="cm-seed">' + json.dumps(CM, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
+src2 = re.sub(r'<script type="application/json" id="cm-seed">.*?</script>', lambda m: seed, src, count=1, flags=re.S)
+assert seed in src2, 'falta el bloque cm-seed en index.html'
+if src2 != src:
+    open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(src2)
+    src = src2
+    print('index.html: comunidad actualizada')
 
 def rep(s, a, b):
     assert s.count(a) == 1, (a[:60], s.count(a))
@@ -80,6 +90,7 @@ os.makedirs(OUT)
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(s)
 for f in os.listdir(os.path.join(ROOT, 'icons')):
     shutil.copy(os.path.join(ROOT, 'icons', f), OUT)
+shutil.copy(os.path.join(ROOT, 'comunidad.json'), OUT)
 
 manifest = {
     "name": "Míster · libreta del entrenador", "short_name": "Míster",

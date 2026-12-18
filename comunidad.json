@@ -1,0 +1,1746 @@
+{
+ "app": "mister",
+ "tipo": "comunidad",
+ "actualizado": "2026-12-18",
+ "ejercicios": [
+  {
+   "cid": "c001",
+   "name": "Rondo 3v1 en triángulo",
+   "cats": [
+    "Prebenjamín",
+    "Benjamín",
+    "Alevín"
+   ],
+   "tags": [
+    "calentamiento",
+    "posesión"
+   ],
+   "by": "Míster",
+   "added": "2026-12-18",
+   "intro": "Tres pasan, uno intenta robar. El primer rondo de cualquier equipo.",
+   "desc": "Triángulo de 8 m. Los tres de fuera se pasan el balón sin salir de su cono. Si el del medio toca el balón, cambia con quien lo perdió.",
+   "keys": "Mirar antes de recibir, pase con el interior, apoyarse en el compañero libre.",
+   "mat": "3 conos, balones y petos",
+   "dur": "10",
+   "minp": "4",
+   "emin": "6",
+   "emax": "11",
+   "an": "8",
+   "la": "8",
+   "draws": [
+    {
+     "bg": "cuadrado",
+     "items": [
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 50,
+       "y": 14,
+       "c": "#f2780c"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 14,
+       "y": 82,
+       "c": "#f2780c"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 86,
+       "y": 82,
+       "c": "#f2780c"
+      },
+      {
+       "t": "p",
+       "x": 50,
+       "y": 20,
+       "c": "#e5383b",
+       "n": "1"
+      },
+      {
+       "t": "p",
+       "x": 19,
+       "y": 78,
+       "c": "#e5383b",
+       "n": "2"
+      },
+      {
+       "t": "p",
+       "x": 81,
+       "y": 78,
+       "c": "#e5383b",
+       "n": "3"
+      },
+      {
+       "t": "p",
+       "x": 50,
+       "y": 58,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "m",
+       "k": "ball",
+       "x": 54,
+       "y": 23,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 48,
+       "y1": 23,
+       "x2": 22,
+       "y2": 74,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 24,
+       "y1": 78,
+       "x2": 76,
+       "y2": 78,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "run",
+       "x1": 50,
+       "y1": 56,
+       "x2": 38,
+       "y2": 46,
+       "c": "#f5c400"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "c002",
+   "name": "Los semáforos: conducción",
+   "cats": [
+    "Prebenjamín",
+    "Benjamín"
+   ],
+   "tags": [
+    "calentamiento",
+    "conducción",
+    "coordinación"
+   ],
+   "by": "Míster",
+   "added": "2026-12-18",
+   "intro": "Conducción libre que cambia de ritmo según el color que dice el entrenador.",
+   "desc": "Todos conducen dentro del cuadrado. Verde: rápido. Amarillo: despacio y con la suela. Rojo: pisar el balón y quedarse quieto. Añadir colores con gestos (sentarse, cambiar de pie…).",
+   "keys": "Balón cerca del pie, cabeza levantada, usar las dos piernas.",
+   "mat": "4 conos y un balón por jugador",
+   "dur": "8",
+   "minp": "6",
+   "emin": "5",
+   "emax": "9",
+   "an": "20",
+   "la": "20",
+   "draws": [
+    {
+     "bg": "cuadrado",
+     "items": [
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 10,
+       "y": 10,
+       "c": "#f2780c"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 90,
+       "y": 10,
+       "c": "#f2780c"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 10,
+       "y": 90,
+       "c": "#f2780c"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 90,
+       "y": 90,
+       "c": "#f2780c"
+      },
+      {
+       "t": "p",
+       "x": 25,
+       "y": 30,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 60,
+       "y": 25,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 75,
+       "y": 60,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 35,
+       "y": 70,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 55,
+       "y": 50,
+       "c": "#f5c400",
+       "n": ""
+      },
+      {
+       "t": "l",
+       "k": "drib",
+       "x1": 27,
+       "y1": 34,
+       "x2": 45,
+       "y2": 55,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "drib",
+       "x1": 62,
+       "y1": 29,
+       "x2": 82,
+       "y2": 40,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "drib",
+       "x1": 73,
+       "y1": 64,
+       "x2": 58,
+       "y2": 82,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "drib",
+       "x1": 33,
+       "y1": 66,
+       "x2": 18,
+       "y2": 48,
+       "c": "#ffffff"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "c003",
+   "name": "1v1 a miniporterías",
+   "cats": [
+    "Benjamín",
+    "Alevín",
+    "Infantil"
+   ],
+   "tags": [
+    "1v1",
+    "regate",
+    "finalización"
+   ],
+   "by": "Míster",
+   "added": "2026-12-18",
+   "intro": "Duelo directo: el defensor da el pase y sale a defender.",
+   "desc": "El defensor pasa al atacante y sale a por él. El atacante intenta marcar en la miniportería contraria; si el defensor roba, puede marcar en la otra. Se cambian los papeles en cada repetición.",
+   "keys": "Atacar con velocidad, finta antes del contacto, el defensor perfila hacia fuera.",
+   "mat": "2 miniporterías, conos y balones",
+   "dur": "12",
+   "minp": "4",
+   "emin": "7",
+   "emax": "13",
+   "an": "15",
+   "la": "20",
+   "draws": [
+    {
+     "bg": "cuadrado",
+     "items": [
+      {
+       "t": "m",
+       "k": "mini",
+       "x": 50,
+       "y": 6,
+       "c": "#ffffff"
+      },
+      {
+       "t": "m",
+       "k": "mini",
+       "x": 50,
+       "y": 94,
+       "c": "#ffffff",
+       "r": 180
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 20,
+       "y": 30,
+       "c": "#f2780c"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 80,
+       "y": 30,
+       "c": "#f2780c"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 20,
+       "y": 70,
+       "c": "#f2780c"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 80,
+       "y": 70,
+       "c": "#f2780c"
+      },
+      {
+       "t": "p",
+       "x": 50,
+       "y": 76,
+       "c": "#e5383b",
+       "n": "9"
+      },
+      {
+       "t": "p",
+       "x": 50,
+       "y": 30,
+       "c": "#2f6fed",
+       "n": "4"
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 50,
+       "y1": 33,
+       "x2": 50,
+       "y2": 72,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "drib",
+       "x1": 52,
+       "y1": 72,
+       "x2": 62,
+       "y2": 14,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "run",
+       "x1": 48,
+       "y1": 34,
+       "x2": 56,
+       "y2": 50,
+       "c": "#f5c400"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "c004",
+   "name": "Pases por parejas con cambio de posición",
+   "cats": [
+    "Prebenjamín",
+    "Benjamín",
+    "Alevín"
+   ],
+   "tags": [
+    "pase",
+    "técnica"
+   ],
+   "by": "Míster",
+   "added": "2026-12-18",
+   "intro": "Pase y sigue: técnica de pase y control en movimiento.",
+   "desc": "Parejas enfrentadas a 10 m. Pase al compañero y correr a su cono por fuera. Variantes: control orientado, pase con la pierna mala, dos toques máximo.",
+   "keys": "Control hacia el lado del siguiente pase, golpeo firme con el interior.",
+   "mat": "Conos y un balón por pareja",
+   "dur": "10",
+   "minp": "4",
+   "emin": "6",
+   "emax": "12",
+   "an": "15",
+   "la": "10",
+   "draws": [
+    {
+     "bg": "rect_h",
+     "items": [
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 20,
+       "y": 25,
+       "c": "#f2780c"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 120,
+       "y": 25,
+       "c": "#f2780c"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 20,
+       "y": 75,
+       "c": "#f2780c"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 120,
+       "y": 75,
+       "c": "#f2780c"
+      },
+      {
+       "t": "p",
+       "x": 26,
+       "y": 25,
+       "c": "#e5383b",
+       "n": "1"
+      },
+      {
+       "t": "p",
+       "x": 114,
+       "y": 25,
+       "c": "#e5383b",
+       "n": "2"
+      },
+      {
+       "t": "p",
+       "x": 26,
+       "y": 75,
+       "c": "#2f6fed",
+       "n": "3"
+      },
+      {
+       "t": "p",
+       "x": 114,
+       "y": 75,
+       "c": "#2f6fed",
+       "n": "4"
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 30,
+       "y1": 25,
+       "x2": 110,
+       "y2": 25,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "run",
+       "x1": 26,
+       "y1": 31,
+       "x2": 104,
+       "y2": 40,
+       "c": "#f5c400"
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 110,
+       "y1": 75,
+       "x2": 30,
+       "y2": 75,
+       "c": "#ffffff"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "c005",
+   "name": "Rondo 4v2 con transición",
+   "cats": [
+    "Alevín",
+    "Infantil",
+    "Cadete",
+    "Juvenil",
+    "Senior"
+   ],
+   "tags": [
+    "calentamiento",
+    "posesión"
+   ],
+   "by": "Míster",
+   "added": "2026-12-18",
+   "intro": "Cuatro fuera, dos dentro. Si roban, salen jugando.",
+   "desc": "Cuadrado de 12×12 m. Los de fuera conservan a dos toques; si los defensores recuperan, conducen fuera del cuadrado y cambian con quien perdió el balón.",
+   "keys": "Perfil abierto, pase al pie contrario, moverse para dar línea de pase.",
+   "mat": "4 conos, balones y petos",
+   "dur": "12",
+   "minp": "6",
+   "emin": "10",
+   "emax": "",
+   "an": "12",
+   "la": "12",
+   "draws": [
+    {
+     "bg": "cuadrado",
+     "items": [
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 16,
+       "y": 16,
+       "c": "#f2780c"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 84,
+       "y": 16,
+       "c": "#f2780c"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 16,
+       "y": 84,
+       "c": "#f2780c"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 84,
+       "y": 84,
+       "c": "#f2780c"
+      },
+      {
+       "t": "p",
+       "x": 50,
+       "y": 14,
+       "c": "#e5383b",
+       "n": "6"
+      },
+      {
+       "t": "p",
+       "x": 86,
+       "y": 50,
+       "c": "#e5383b",
+       "n": "8"
+      },
+      {
+       "t": "p",
+       "x": 50,
+       "y": 86,
+       "c": "#e5383b",
+       "n": "10"
+      },
+      {
+       "t": "p",
+       "x": 14,
+       "y": 50,
+       "c": "#e5383b",
+       "n": "4"
+      },
+      {
+       "t": "p",
+       "x": 44,
+       "y": 46,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 57,
+       "y": 56,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "m",
+       "k": "ball",
+       "x": 54,
+       "y": 17,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 50,
+       "y1": 16,
+       "x2": 83,
+       "y2": 48,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 84,
+       "y1": 53,
+       "x2": 53,
+       "y2": 84,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "run",
+       "x1": 45,
+       "y1": 48,
+       "x2": 70,
+       "y2": 32,
+       "c": "#f5c400"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "c006",
+   "name": "Circuito de coordinación con balón",
+   "cats": [
+    "Prebenjamín",
+    "Benjamín",
+    "Alevín"
+   ],
+   "tags": [
+    "coordinación",
+    "calentamiento"
+   ],
+   "by": "Míster",
+   "added": "2026-12-18",
+   "intro": "Escalera, vallas, eslalon y tiro: activación completa.",
+   "desc": "Salen de uno en uno: escalera de coordinación, saltar dos vallas, recoger el balón, eslalon entre picas y tiro a la miniportería. Vuelven por fuera conduciendo.",
+   "keys": "Apoyos rápidos, brazos activos, últimos toques cortos antes del tiro.",
+   "mat": "Escalera, 2 vallas, 3 picas y miniportería",
+   "dur": "12",
+   "minp": "6",
+   "emin": "6",
+   "emax": "12",
+   "an": "",
+   "la": "",
+   "draws": [
+    {
+     "bg": "cuadrado",
+     "items": [
+      {
+       "t": "m",
+       "k": "ladder",
+       "x": 24,
+       "y": 22,
+       "c": "#ffd21f"
+      },
+      {
+       "t": "m",
+       "k": "hurdle",
+       "x": 48,
+       "y": 22,
+       "c": "#ffd21f"
+      },
+      {
+       "t": "m",
+       "k": "hurdle",
+       "x": 60,
+       "y": 22,
+       "c": "#ffd21f"
+      },
+      {
+       "t": "m",
+       "k": "ball",
+       "x": 74,
+       "y": 22,
+       "c": "#ffffff"
+      },
+      {
+       "t": "m",
+       "k": "pole",
+       "x": 74,
+       "y": 40,
+       "c": "#ffd21f"
+      },
+      {
+       "t": "m",
+       "k": "pole",
+       "x": 74,
+       "y": 56,
+       "c": "#ffd21f"
+      },
+      {
+       "t": "m",
+       "k": "pole",
+       "x": 74,
+       "y": 72,
+       "c": "#ffd21f"
+      },
+      {
+       "t": "m",
+       "k": "mini",
+       "x": 40,
+       "y": 92,
+       "c": "#ffffff",
+       "r": 180
+      },
+      {
+       "t": "p",
+       "x": 8,
+       "y": 22,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "l",
+       "k": "run",
+       "x1": 12,
+       "y1": 22,
+       "x2": 68,
+       "y2": 22,
+       "c": "#f5c400"
+      },
+      {
+       "t": "l",
+       "k": "drib",
+       "x1": 76,
+       "y1": 28,
+       "x2": 66,
+       "y2": 80,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 64,
+       "y1": 82,
+       "x2": 44,
+       "y2": 90,
+       "c": "#ffffff"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "c007",
+   "name": "Salida de balón 3v2 + portero",
+   "cats": [
+    "Alevín",
+    "Infantil",
+    "Cadete",
+    "Juvenil",
+    "Senior"
+   ],
+   "tags": [
+    "salida de balón",
+    "táctica"
+   ],
+   "by": "Míster",
+   "added": "2026-12-18",
+   "intro": "Superioridad desde el portero para superar la primera presión.",
+   "desc": "Portero y tres defensas contra dos delanteros. Punto si los rojos conducen por la línea de conos; si roban, atacan las miniporterías.",
+   "keys": "Altura y anchura de los centrales, el portero como jugador libre, atraer y soltar.",
+   "mat": "2 miniporterías, conos y petos",
+   "dur": "15",
+   "minp": "6",
+   "emin": "10",
+   "emax": "",
+   "an": "40",
+   "la": "30",
+   "draws": [
+    {
+     "bg": "medio_inf",
+     "items": [
+      {
+       "t": "m",
+       "k": "mini",
+       "x": 30,
+       "y": 6,
+       "c": "#ffffff"
+      },
+      {
+       "t": "m",
+       "k": "mini",
+       "x": 70,
+       "y": 6,
+       "c": "#ffffff"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 10,
+       "y": 30,
+       "c": "#f2780c"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 50,
+       "y": 30,
+       "c": "#f2780c"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 90,
+       "y": 30,
+       "c": "#f2780c"
+      },
+      {
+       "t": "p",
+       "x": 50,
+       "y": 70,
+       "c": "#f5c400",
+       "n": "1"
+      },
+      {
+       "t": "p",
+       "x": 22,
+       "y": 56,
+       "c": "#e5383b",
+       "n": "2"
+      },
+      {
+       "t": "p",
+       "x": 78,
+       "y": 56,
+       "c": "#e5383b",
+       "n": "4"
+      },
+      {
+       "t": "p",
+       "x": 50,
+       "y": 48,
+       "c": "#e5383b",
+       "n": "3"
+      },
+      {
+       "t": "p",
+       "x": 40,
+       "y": 40,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 63,
+       "y": 38,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 50,
+       "y1": 68,
+       "x2": 25,
+       "y2": 58,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "run",
+       "x1": 78,
+       "y1": 54,
+       "x2": 88,
+       "y2": 36,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 24,
+       "y1": 54,
+       "x2": 48,
+       "y2": 49,
+       "c": "#ffffff"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "c008",
+   "name": "Finalización tras pared",
+   "cats": [],
+   "tags": [
+    "finalización"
+   ],
+   "by": "Míster",
+   "added": "2026-12-18",
+   "intro": "Combinación corta y disparo a portería en menos de tres toques.",
+   "desc": "Fila en la frontal: pase al pivote, pared, desmarque y remate. Alternar perfil derecho e izquierdo cada 5 minutos.",
+   "keys": "Pase tenso, desmarque al espacio, golpeo con el interior.",
+   "mat": "Portería, conos y balones",
+   "dur": "15",
+   "minp": "8",
+   "emin": "",
+   "emax": "",
+   "an": "35",
+   "la": "30",
+   "draws": [
+    {
+     "bg": "medio_sup",
+     "items": [
+      {
+       "t": "m",
+       "k": "goal",
+       "x": 50,
+       "y": 4,
+       "c": "#ffffff"
+      },
+      {
+       "t": "p",
+       "x": 50,
+       "y": 9,
+       "c": "#f5c400",
+       "n": "1"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 40,
+       "y": 62,
+       "c": "#f2780c"
+      },
+      {
+       "t": "m",
+       "k": "cone",
+       "x": 60,
+       "y": 62,
+       "c": "#f2780c"
+      },
+      {
+       "t": "p",
+       "x": 40,
+       "y": 58,
+       "c": "#e5383b",
+       "n": "9"
+      },
+      {
+       "t": "p",
+       "x": 60,
+       "y": 40,
+       "c": "#e5383b",
+       "n": "10"
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 41,
+       "y1": 56,
+       "x2": 58,
+       "y2": 42,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 58,
+       "y1": 38,
+       "x2": 50,
+       "y2": 28,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "run",
+       "x1": 42,
+       "y1": 56,
+       "x2": 48,
+       "y2": 30,
+       "c": "#f5c400"
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 49,
+       "y1": 26,
+       "x2": 52,
+       "y2": 10,
+       "c": "#ffffff"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "c009",
+   "name": "Centros y remate 2v1",
+   "cats": [
+    "Alevín",
+    "Infantil",
+    "Cadete",
+    "Juvenil",
+    "Senior"
+   ],
+   "tags": [
+    "finalización",
+    "centros"
+   ],
+   "by": "Míster",
+   "added": "2026-12-18",
+   "intro": "Desborde por banda, centro y dos rematadores contra un defensor.",
+   "desc": "El extremo conduce por banda y centra. Dos atacantes atacan primer y segundo palo contra un defensor y el portero. Rotar posiciones.",
+   "keys": "Centro tenso al espacio, rematadores cruzan las carreras, atacar el balón.",
+   "mat": "Portería, conos y balones",
+   "dur": "15",
+   "minp": "6",
+   "emin": "10",
+   "emax": "",
+   "an": "40",
+   "la": "35",
+   "draws": [
+    {
+     "bg": "medio_sup",
+     "items": [
+      {
+       "t": "m",
+       "k": "goal",
+       "x": 50,
+       "y": 4,
+       "c": "#ffffff"
+      },
+      {
+       "t": "p",
+       "x": 50,
+       "y": 9,
+       "c": "#f5c400",
+       "n": "1"
+      },
+      {
+       "t": "p",
+       "x": 88,
+       "y": 50,
+       "c": "#e5383b",
+       "n": "7"
+      },
+      {
+       "t": "p",
+       "x": 40,
+       "y": 46,
+       "c": "#e5383b",
+       "n": "9"
+      },
+      {
+       "t": "p",
+       "x": 58,
+       "y": 52,
+       "c": "#e5383b",
+       "n": "10"
+      },
+      {
+       "t": "p",
+       "x": 48,
+       "y": 30,
+       "c": "#2f6fed",
+       "n": "4"
+      },
+      {
+       "t": "l",
+       "k": "drib",
+       "x1": 88,
+       "y1": 46,
+       "x2": 90,
+       "y2": 22,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 88,
+       "y1": 20,
+       "x2": 46,
+       "y2": 16,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "run",
+       "x1": 40,
+       "y1": 42,
+       "x2": 56,
+       "y2": 16,
+       "c": "#f5c400"
+      },
+      {
+       "t": "l",
+       "k": "run",
+       "x1": 58,
+       "y1": 48,
+       "x2": 40,
+       "y2": 22,
+       "c": "#f5c400"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "c010",
+   "name": "Juego de posición 5v5 + 2 comodines",
+   "cats": [
+    "Infantil",
+    "Cadete",
+    "Juvenil",
+    "Senior"
+   ],
+   "tags": [
+    "posesión",
+    "táctica"
+   ],
+   "by": "Míster",
+   "added": "2026-12-18",
+   "intro": "Conservar y progresar con dos comodines exteriores.",
+   "desc": "5v5 en 40×30 m con un comodín en cada fondo. Punto cada vez que el balón va de un comodín a otro pasando por un jugador interior.",
+   "keys": "Triángulos, jugar con el tercer hombre, cambio de orientación.",
+   "mat": "Petos de 3 colores y conos",
+   "dur": "18",
+   "minp": "12",
+   "emin": "12",
+   "emax": "",
+   "an": "40",
+   "la": "30",
+   "draws": [
+    {
+     "bg": "rect_h",
+     "items": [
+      {
+       "t": "p",
+       "x": 8,
+       "y": 50,
+       "c": "#f5c400",
+       "n": "C"
+      },
+      {
+       "t": "p",
+       "x": 132,
+       "y": 50,
+       "c": "#f5c400",
+       "n": "C"
+      },
+      {
+       "t": "p",
+       "x": 35,
+       "y": 25,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 35,
+       "y": 75,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 65,
+       "y": 50,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 95,
+       "y": 28,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 100,
+       "y": 72,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 50,
+       "y": 38,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 52,
+       "y": 64,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 80,
+       "y": 40,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 84,
+       "y": 62,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 115,
+       "y": 50,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 10,
+       "y1": 50,
+       "x2": 33,
+       "y2": 27,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 37,
+       "y1": 27,
+       "x2": 63,
+       "y2": 48,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 67,
+       "y1": 50,
+       "x2": 93,
+       "y2": 30,
+       "c": "#ffffff"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "c011",
+   "name": "Presión tras pérdida 4v4 + 3",
+   "cats": [
+    "Infantil",
+    "Cadete",
+    "Juvenil",
+    "Senior"
+   ],
+   "tags": [
+    "presión",
+    "transición"
+   ],
+   "by": "Míster",
+   "added": "2026-12-18",
+   "intro": "Al perder, cinco segundos para recuperar.",
+   "desc": "4v4 más 3 comodines con el equipo que tiene el balón. Si un equipo pierde el balón, tiene 5 segundos para recuperarlo; si lo consigue, punto doble.",
+   "keys": "Reacción inmediata, cerrar líneas de pase, presión del jugador más cercano.",
+   "mat": "Petos de 3 colores y conos",
+   "dur": "16",
+   "minp": "11",
+   "emin": "12",
+   "emax": "",
+   "an": "30",
+   "la": "25",
+   "draws": [
+    {
+     "bg": "rect_h",
+     "items": [
+      {
+       "t": "a",
+       "k": "rectd",
+       "x1": 15,
+       "y1": 12,
+       "x2": 125,
+       "y2": 88,
+       "c": "#e5383b"
+      },
+      {
+       "t": "p",
+       "x": 10,
+       "y": 50,
+       "c": "#f5c400",
+       "n": "C"
+      },
+      {
+       "t": "p",
+       "x": 130,
+       "y": 50,
+       "c": "#f5c400",
+       "n": "C"
+      },
+      {
+       "t": "p",
+       "x": 70,
+       "y": 12,
+       "c": "#f5c400",
+       "n": "C"
+      },
+      {
+       "t": "p",
+       "x": 40,
+       "y": 35,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 45,
+       "y": 68,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 85,
+       "y": 30,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 95,
+       "y": 70,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 55,
+       "y": 50,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 70,
+       "y": 75,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 100,
+       "y": 50,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 75,
+       "y": 40,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "l",
+       "k": "run",
+       "x1": 42,
+       "y1": 38,
+       "x2": 52,
+       "y2": 47,
+       "c": "#f5c400"
+      },
+      {
+       "t": "l",
+       "k": "run",
+       "x1": 83,
+       "y1": 33,
+       "x2": 76,
+       "y2": 37,
+       "c": "#f5c400"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "c012",
+   "name": "Transiciones 3v2 + 2v1",
+   "cats": [
+    "Infantil",
+    "Cadete",
+    "Juvenil",
+    "Senior"
+   ],
+   "tags": [
+    "transición",
+    "ataque"
+   ],
+   "by": "Míster",
+   "added": "2026-12-18",
+   "intro": "Ataque en superioridad y vuelta inmediata en contraataque.",
+   "desc": "Tres rojos atacan contra dos azules. Al terminar la jugada, los dos azules salen 2v1 hacia la otra portería contra el último rojo.",
+   "keys": "Fijar al defensor antes de soltar, ocupar las tres calles, finalizar rápido.",
+   "mat": "2 porterías, conos y petos",
+   "dur": "18",
+   "minp": "10",
+   "emin": "12",
+   "emax": "",
+   "an": "50",
+   "la": "35",
+   "draws": [
+    {
+     "bg": "campo_h",
+     "items": [
+      {
+       "t": "m",
+       "k": "goal",
+       "x": 145,
+       "y": 50,
+       "c": "#ffffff",
+       "r": 90
+      },
+      {
+       "t": "m",
+       "k": "goal",
+       "x": 6,
+       "y": 50,
+       "c": "#ffffff",
+       "r": 270
+      },
+      {
+       "t": "p",
+       "x": 140,
+       "y": 50,
+       "c": "#f5c400",
+       "n": "1"
+      },
+      {
+       "t": "p",
+       "x": 11,
+       "y": 50,
+       "c": "#f5c400",
+       "n": "1"
+      },
+      {
+       "t": "p",
+       "x": 60,
+       "y": 25,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 55,
+       "y": 50,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 60,
+       "y": 75,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 100,
+       "y": 40,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 102,
+       "y": 62,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "l",
+       "k": "drib",
+       "x1": 59,
+       "y1": 50,
+       "x2": 85,
+       "y2": 50,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "run",
+       "x1": 62,
+       "y1": 27,
+       "x2": 118,
+       "y2": 32,
+       "c": "#f5c400"
+      },
+      {
+       "t": "l",
+       "k": "run",
+       "x1": 62,
+       "y1": 73,
+       "x2": 118,
+       "y2": 68,
+       "c": "#f5c400"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "c013",
+   "name": "Partidillo 3v3 a cuatro miniporterías",
+   "cats": [
+    "Prebenjamín",
+    "Benjamín",
+    "Alevín"
+   ],
+   "tags": [
+    "partido",
+    "juego real"
+   ],
+   "by": "Míster",
+   "added": "2026-12-18",
+   "intro": "Muchos goles, muchas decisiones: cambiar de lado cuando hay presión.",
+   "desc": "3v3 sin porteros. Cada equipo defiende dos miniporterías y ataca otras dos. Partidos de 3 minutos con descanso activo.",
+   "keys": "Levantar la cabeza, cambiar el juego hacia la portería libre.",
+   "mat": "4 miniporterías y petos",
+   "dur": "15",
+   "minp": "6",
+   "emin": "6",
+   "emax": "12",
+   "an": "25",
+   "la": "20",
+   "draws": [
+    {
+     "bg": "cuadrado",
+     "items": [
+      {
+       "t": "m",
+       "k": "mini",
+       "x": 25,
+       "y": 6,
+       "c": "#ffffff"
+      },
+      {
+       "t": "m",
+       "k": "mini",
+       "x": 75,
+       "y": 6,
+       "c": "#ffffff"
+      },
+      {
+       "t": "m",
+       "k": "mini",
+       "x": 25,
+       "y": 94,
+       "c": "#ffffff",
+       "r": 180
+      },
+      {
+       "t": "m",
+       "k": "mini",
+       "x": 75,
+       "y": 94,
+       "c": "#ffffff",
+       "r": 180
+      },
+      {
+       "t": "p",
+       "x": 30,
+       "y": 70,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 55,
+       "y": 60,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 75,
+       "y": 75,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 30,
+       "y": 35,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 50,
+       "y": 40,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 70,
+       "y": 30,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "l",
+       "k": "pass",
+       "x1": 55,
+       "y1": 57,
+       "x2": 75,
+       "y2": 40,
+       "c": "#ffffff"
+      },
+      {
+       "t": "l",
+       "k": "drib",
+       "x1": 30,
+       "y1": 67,
+       "x2": 22,
+       "y2": 20,
+       "c": "#ffffff"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "c014",
+   "name": "Partido condicionado a tres zonas",
+   "cats": [
+    "Alevín",
+    "Infantil"
+   ],
+   "tags": [
+    "partido",
+    "táctica"
+   ],
+   "by": "Míster",
+   "added": "2026-12-18",
+   "intro": "Partido real con una regla que obliga a pasar por el centro.",
+   "desc": "7v7 en campo dividido en tres zonas. Para marcar, el balón debe haber pasado por la zona central. Gol tras recuperación en campo rival vale doble.",
+   "keys": "Juntar líneas, ocupar el carril central, presión tras pérdida.",
+   "mat": "Petos y conos",
+   "dur": "20",
+   "minp": "12",
+   "emin": "10",
+   "emax": "14",
+   "an": "",
+   "la": "",
+   "draws": [
+    {
+     "bg": "f7",
+     "items": [
+      {
+       "t": "a",
+       "k": "rectd",
+       "x1": 4,
+       "y1": 48,
+       "x2": 96,
+       "y2": 94,
+       "c": "#f5c400"
+      },
+      {
+       "t": "p",
+       "x": 50,
+       "y": 128,
+       "c": "#e5383b",
+       "n": "1"
+      },
+      {
+       "t": "p",
+       "x": 30,
+       "y": 105,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 70,
+       "y": 105,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 50,
+       "y": 80,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 30,
+       "y": 60,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 70,
+       "y": 58,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 50,
+       "y": 40,
+       "c": "#e5383b",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 50,
+       "y": 14,
+       "c": "#2f6fed",
+       "n": "1"
+      },
+      {
+       "t": "p",
+       "x": 35,
+       "y": 36,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 65,
+       "y": 36,
+       "c": "#2f6fed",
+       "n": ""
+      },
+      {
+       "t": "p",
+       "x": 50,
+       "y": 62,
+       "c": "#2f6fed",
+       "n": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
