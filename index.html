@@ -938,6 +938,130 @@ ol.live li.sec{padding:12px 0 6px 10px;margin:8px 0 4px;border-left:2px solid va
 @media(max-width:699px){.plw{padding:16px;border-radius:18px}.pfh{grid-template-columns:52px minmax(0,1fr) 36px;gap:12px}.pfn{width:52px;height:52px;font-size:21px}.pfname{font-size:20px}
   .pfk{grid-template-columns:repeat(3,minmax(0,1fr))}.pfk>div{padding:9px 10px}.pfk b{font-size:20px}.pfk small{display:none}.pfv{grid-template-columns:1fr}.pfc{height:120px;gap:3px}.pfc small{font-size:9px}
   #pz-share span{display:none}#pz-share{padding:0 11px}}
+
+/* ===== v3 · jerarquía común: shell, tarjetas, menús, Pizarra y Sesiones ===== */
+/* shell */
+.top .demo{margin:0 0 0 auto;padding:0;border:0;background:none;box-shadow:none;flex-wrap:nowrap;gap:10px;font-size:13px;color:var(--mut)}
+.top .demo .dt{gap:8px;white-space:nowrap}.top .demo b{font-weight:600;color:var(--ink2)}
+.top .demo button{min-height:32px;padding:0 12px;font-size:13px}
+.content>.demo{display:none}
+/* tarjetas: una superficie, un borde hairline, un dato dominante arriba */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:var(--e1)}
+.card h2{font-size:17px;font-weight:650;letter-spacing:-.01em}
+.stack{display:grid;gap:16px;align-content:start;min-width:0}
+.kh{margin:0 0 18px;min-width:0}
+.kh .ey{margin:0 0 10px;font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.kv{margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.kv b{font-size:40px;line-height:1;font-weight:750;letter-spacing:-.035em;color:var(--ink)}
+.kv span{font-size:14px;color:var(--ink2);font-weight:500}
+.kvt b{font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.ks{margin:8px 0 0;font-size:13px;color:var(--mut);line-height:1.45}.ks:empty{display:none}
+.khrow{justify-content:space-between;align-items:flex-start;flex-wrap:nowrap;gap:16px}.khrow>.kh{flex:1}
+.khrow #msort{width:auto}
+.ksearch{margin:0 0 4px}
+/* menos píldoras sueltas */
+.tags{gap:0}.tags span{padding:0;border:0;background:none;border-radius:0;font-size:12px;color:var(--mut)}
+.tags span+span::before{content:"·";margin:0 6px;color:var(--line3)}
+.chips{gap:2px}
+.chips button{border:0;background:none;border-radius:9px;color:var(--mut);font-weight:550;min-height:34px;padding:0 12px}
+.chips button:hover{color:var(--ink);background:var(--soft)}
+.chips .on,.chips button[aria-pressed=true]{background:var(--l3);color:var(--ink);border:0}
+.mchip{border-color:transparent;background:var(--soft)}
+.mchip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* menús desplegables */
+.pop{position:relative;display:inline-flex}
+.popm{position:absolute;right:0;top:calc(100% + 6px);z-index:70;min-width:220px;padding:6px;display:flex;flex-direction:column;gap:2px;background:light-dark(var(--l1),var(--l3));border:1px solid var(--line2);border-radius:14px;box-shadow:var(--e3);animation:popIn var(--t1) var(--ease)}
+.popm.up{top:auto;bottom:calc(100% + 6px)}
+.popm[hidden]{display:none}
+.popm>button{justify-content:flex-start;text-align:left;width:100%;min-height:40px;padding:0 12px;border:0;background:none;border-radius:9px;font-weight:500;color:var(--ink);display:flex;align-items:center}
+.popm>button:hover:not(:disabled){background:light-dark(var(--l2),var(--l4))}
+.popm>button:disabled{color:var(--mut);opacity:.6}
+.popm .dang{color:var(--red2)}
+.popm.panel{width:300px;padding:16px;gap:0;left:0;right:auto}.popm.panel.right{left:auto;right:0}
+.popm.panel h4{margin:14px 0 8px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);font-weight:650;display:flex;align-items:center;gap:7px}
+.popm.panel h4:first-child{margin-top:0}
+.popm.panel select,.popm.panel input:not([type=checkbox]){width:100%}.popm.panel select+select{margin-top:8px}
+.popm.panel .seg{display:flex}.popm.panel .seg button{flex:1}
+@keyframes popIn{from{opacity:0;transform:translateY(-4px)}}
+[data-pop] .cv{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-left:6px;opacity:.6;transition:transform var(--t1)}
+[data-pop][aria-expanded=true] .cv{transform:rotate(180deg)}
+.icon[data-pop] svg{width:18px;height:18px;fill:currentColor;stroke:none}
+.addpl{width:360px!important}.addpl .fields{margin-bottom:12px}
+/* Sesiones: filas con aire, acciones secundarias en «⋯» */
+details.w{border-bottom:1px solid var(--line)}
+details.w summary{padding:18px 6px;margin:0 -6px;border-radius:10px;grid-template-columns:104px minmax(0,1fr) auto;gap:14px;align-items:center;transition:background var(--t1)}
+details.w summary:hover{background:var(--soft)}
+details.w summary b{font-size:15px;font-weight:600}
+details.w summary .mut{font-size:13px}
+details.w[open] summary{background:none}
+details.w .body{padding:4px 0 22px}
+.sact{gap:8px;align-items:center}.sact .pop{margin-left:auto}
+.bars .b{margin-bottom:10px}
+/* Pizarra: el campo manda */
+.pzbar{padding:6px;margin-bottom:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);gap:8px}
+.pzbar .seg{border:0;background:var(--soft)}
+.pzcol{border:0;background:none;padding:0 4px}
+.pzcol button{border-color:var(--card)}
+.pzact{gap:6px}
+.pzrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.pzrow .pzsteps{margin:0;flex:1;min-width:0}
+.pzset{display:flex;gap:6px;flex:none}
+.pzset [data-pop]{min-height:36px;padding:0 12px;background:none;border-color:var(--line);font-weight:550;color:var(--ink2)}
+.pzset [data-pop][aria-expanded=true]{background:var(--soft);color:var(--ink)}
+.pzp{width:290px}
+.pzpls{gap:6px}
+.pzst .pzth{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);margin:0;max-width:calc(100% - 32px);width:max-content;padding:6px 12px;border-radius:999px;background:rgb(9 9 11/.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:rgb(255 255 255/.86);font-size:12.5px;line-height:1.35;pointer-events:none;z-index:2;text-align:center;min-height:0}
+.pzst .pzth b{color:#fff}
+.pzst .pzth:empty{display:none}
+.pztray button{background:none;border-color:transparent}
+.pztray button:hover{background:var(--soft);border-color:transparent}
+.pztray button[aria-pressed=true]{background:var(--l3);border-color:var(--line3);box-shadow:none}
+.pzmat{flex:none}
+.pzmatm{display:grid;grid-template-columns:repeat(3,76px);gap:4px;padding:8px;min-width:0}
+.pzmatm button{height:60px}
+@media(min-width:1000px){
+  .pzmain{gap:14px}
+  .pztray{flex-direction:column;flex-wrap:nowrap;overflow:visible;margin:0;padding:6px;gap:2px;width:78px;flex:none;border:1px solid var(--line);border-radius:14px;background:var(--card);position:sticky;top:76px;z-index:6}
+  .pztray>button,.pzmat,.pzmb{width:100%;max-width:none;min-width:0;flex:none}
+  .pztray button{height:56px}
+  .pztray>i{width:auto;height:1px;margin:4px 8px}
+  .pzmatm{left:calc(100% + 10px);top:-6px;right:auto}
+  .pzmatm.up{top:auto;bottom:-6px}
+}
+.pzw.full .pzrow{margin-bottom:8px}
+#pz-full{padding:0 12px}#pz-full span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pzw.full #pz-full span{position:static;width:auto;height:auto;clip-path:none}#pz-full[title]{}
+.pzw.full .pztray{position:static}
+@media(max-width:999px){
+  .pzw{display:flex;flex-direction:column}
+  .pzrow{display:contents}
+  .pzrow .pzsteps{margin:0 0 10px}
+  .pzset{order:5;margin-top:14px;overflow-x:auto;scrollbar-width:none}
+  .pzset::-webkit-scrollbar{display:none}
+  .pzst .pzth{position:static;transform:none;width:auto;max-width:none;background:none;color:var(--mut);padding:8px 0 0;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .pzst .pzth b{color:var(--ink)}
+  .pzst{flex-direction:column;align-items:center}
+  .pzbar{padding:5px}
+}
+@media(max-width:699px){
+  .top .demo .dtx,.top:has(.demo:not([hidden])) #tsub{display:none}
+  .top .demo button{padding:0 10px;font-size:12.5px}
+  .card{padding:18px;border-radius:14px}
+  .kv b{font-size:34px}
+  .khrow{flex-wrap:wrap}
+  .popm,.popm.panel,.popm.panel.right,.pzmatm,.addpl{position:fixed;left:8px!important;right:8px!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom));width:auto!important;max-height:72vh;overflow:auto;border-radius:18px;padding:12px;z-index:90}
+  .popm>button{min-height:46px;font-size:15px}
+  .pzmatm{grid-template-columns:repeat(4,minmax(0,1fr))}
+  details.w summary{grid-template-columns:minmax(0,1fr) auto;row-gap:2px;padding:16px 6px}
+  details.w summary>span:first-child{grid-column:1/-1;font-size:12.5px}
+  .pzsteps{flex-wrap:wrap}.pzsteps .pzsn{flex:none}
+  .exc .popm.up{bottom:calc(8px + env(safe-area-inset-bottom))}.pzsteps .pzsh{flex-basis:100%;order:9}
+}
+[data-pop]{display:inline-flex;align-items:center;white-space:nowrap}
+.card.exc{padding:0;overflow:visible}.exc>.mos{border-radius:15px 15px 0 0}
+.exc .row{align-items:center;gap:8px}.exc .row .pop{margin-left:auto}
+.exc:has(.popm:not([hidden])){z-index:20;position:relative}
+#msub{margin:-8px 0 16px}
 </style>
 </head>
 <body>
@@ -981,9 +1105,8 @@ ol.live li.sec{padding:12px 0 6px 10px;margin:8px 0 4px;border-left:2px solid va
 </aside>
 <div class="mainc">
 <div class="scrim" id="scrim" hidden></div>
-<div class="top"><button type="button" class="icon hb" id="hb" aria-label="Abrir menú" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><h1 id="ptitle">Inicio</h1><span class="mut" id="tsub"></span></div>
+<div class="top"><button type="button" class="icon hb" id="hb" aria-label="Abrir menú" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><h1 id="ptitle">Inicio</h1><span class="mut" id="tsub"></span><div class="demo" id="demo" hidden><span class="dt"><i></i><span><b>Ejemplo</b><span class="dtx"> · nada se guarda</span></span></span><button type="button" class="pri" id="demo-off">Empezar con mi equipo</button></div></div>
 <div class="content">
-<div class="demo" id="demo" hidden><span class="dt"><i></i><span><b>Equipo de ejemplo.</b> Así se ve Míster con una temporada en marcha. Nada de esto se guarda.</span></span><button type="button" class="pri" id="demo-off">Empezar con mi equipo</button></div>
 
 <section class="pane" id="p-hoy">
   <div class="welc wpre" id="welc">
@@ -1073,17 +1196,19 @@ ol.live li.sec{padding:12px 0 6px 10px;margin:8px 0 4px;border-left:2px solid va
 
 <section class="pane" id="p-ses"><div class="grid">
   <div class="card">
-    <h2 style="margin-bottom:10px">Sesiones</h2>
-    <input id="q" placeholder="Buscar tema o tarea…" style="margin-bottom:6px">
+    <div class="kh"><h2 class="ey">Sesiones</h2><p class="kv" id="ses-kv"></p><p class="ks" id="ses-ks"></p></div>
+    <input id="q" placeholder="Buscar tema o tarea…" class="ksearch">
     <div id="list"></div>
   </div>
+  <div class="stack">
   <div class="card">
-    <h2 style="margin-bottom:6px">Asistencia por jugador</h2>
-    <p class="mut" style="margin-top:0">Porcentaje de sesiones a las que ha venido.</p>
+    <div class="kh"><h2 class="ey">Asistencia por jugador</h2><p class="kv" id="att-kv"></p><p class="ks" id="att-ks"></p></div>
     <div class="bars" id="attst"></div>
-    <h2 style="margin:28px 0 6px">Temas trabajados</h2>
-    <p class="mut" style="margin-top:0">Minutos por tema en las últimas 8 semanas.</p>
+  </div>
+  <div class="card">
+    <div class="kh"><h2 class="ey">Temas trabajados</h2><p class="kv kvt" id="tm-kv"></p><p class="ks" id="tm-ks"></p></div>
     <div class="bars" id="temas"></div>
+  </div>
   </div>
 </div></section>
 
@@ -1175,36 +1300,42 @@ ol.live li.sec{padding:12px 0 6px 10px;margin:8px 0 4px;border-left:2px solid va
       <div class="pzcol" id="pz-col" role="group" aria-label="Color del trazo"></div>
       <div class="pzact">
         <button type="button" class="icon" id="pz-undo" title="Deshacer" aria-label="Deshacer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 4 11l5 5M4 11h10.5a5 5 0 0 1 0 10H11"/></svg></button>
-        <button type="button" id="pz-wipe" title="Borrar flechas, trazos y zonas">Limpiar</button>
+        <div class="pop"><button type="button" class="icon pzmore" data-pop aria-haspopup="menu" aria-expanded="false" aria-label="Más opciones de la pizarra" title="Más opciones"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></button><div class="popm" role="menu" data-autoclose hidden><button type="button" role="menuitem" id="pz-wipe">Borrar flechas, trazos y zonas</button><button type="button" role="menuitem" id="pz-reset">Recolocar las fichas</button><button type="button" role="menuitem" class="dang" id="pz-clear">Vaciar el campo</button></div></div>
         <button type="button" id="pz-share" title="Compartir: vídeo si la jugada tiene pasos, si no imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg><span>Compartir</span></button>
-        <button type="button" class="pri" id="pz-full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Pantalla completa</span></button>
+        <button type="button" class="pri" id="pz-full" title="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Pantalla completa</span></button>
       </div>
     </div>
-    <div class="pztray" id="pz-tray" role="group" aria-label="Añadir fichas"></div>
-    <div class="pzsteps" id="pz-steps" role="group" aria-label="Pasos de la jugada"></div>
-    <p class="pzth" id="pz-th"></p>
+    <div class="pzrow">
+      <div class="pzsteps" id="pz-steps" role="group" aria-label="Pasos de la jugada"></div>
+      <div class="pzset" role="group" aria-label="Ajustes de la pizarra">
+        <div class="pop"><button type="button" data-pop aria-haspopup="dialog" aria-expanded="false">Campo<svg class="cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button><div class="popm panel pzp" role="dialog" aria-label="Campo" hidden>
+          <h4>Modalidad</h4>
+          <div class="seg" id="pz-mod" role="group" aria-label="Modalidad"><button type="button" data-m="F5">F5</button><button type="button" data-m="F7">F7</button><button type="button" data-m="F8">F8</button><button type="button" data-m="F11">F11</button></div>
+          <h4>Vista</h4>
+          <div class="seg" id="pz-fk" role="group" aria-label="Campo"><button type="button" data-fk="full" aria-pressed="true">Entero</button><button type="button" data-fk="half" aria-pressed="false">Mitad</button></div>
+        </div></div>
+        <div class="pop"><button type="button" data-pop aria-haspopup="dialog" aria-expanded="false">Equipos<svg class="cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button><div class="popm panel pzp" role="dialog" aria-label="Equipos" hidden>
+          <h4><i class="pzdot" style="--c:#e2333d"></i>Mi equipo</h4>
+          <select id="pz-lu" aria-label="Alineación"></select>
+          <select id="pz-us" aria-label="Sistema de mi equipo"></select>
+          <p class="mut pzhint" id="pz-nh"></p>
+          <h4><i class="pzdot" style="--c:#1f6fe5"></i>Rival</h4>
+          <select id="pz-them" aria-label="Sistema del rival"></select>
+        </div></div>
+        <div class="pop"><button type="button" data-pop aria-haspopup="dialog" aria-expanded="false">Plantilla<svg class="cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button><div class="popm panel pzp" role="dialog" aria-label="Plantilla" data-autoclose hidden>
+          <div class="pzpls" id="pz-pl"></div>
+          <p class="mut pzhint" id="pz-plh"></p>
+        </div></div>
+        <div class="pop"><button type="button" data-pop aria-haspopup="dialog" aria-expanded="false">Guardar<svg class="cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button><div class="popm panel pzp right" role="dialog" aria-label="Guardar la jugada" hidden>
+          <h4>Guardar en mi biblioteca</h4>
+          <input id="pz-name" placeholder="Nombre, p. ej. Salida de balón" maxlength="60" autocomplete="off">
+          <button type="button" id="pz-save" class="pri pzwide">Guardar</button>
+        </div></div>
+      </div>
+    </div>
     <div class="pzmain">
-      <div class="pzst" id="pzst"><svg id="pzsvg" role="img" aria-label="Pizarra táctica"></svg><div class="pzpop" id="pz-pop" hidden></div></div>
-      <aside class="pzopt card" id="pzopt">
-        <h4>Campo</h4>
-        <div class="seg" id="pz-mod" role="group" aria-label="Modalidad"><button type="button" data-m="F5">F5</button><button type="button" data-m="F7">F7</button><button type="button" data-m="F8">F8</button><button type="button" data-m="F11">F11</button></div>
-        <div class="seg" id="pz-fk" role="group" aria-label="Campo"><button type="button" data-fk="full" aria-pressed="true">Entero</button><button type="button" data-fk="half" aria-pressed="false">Mitad</button></div>
-        <h4><i class="pzdot" style="--c:#e2333d"></i>Mi equipo</h4>
-        <select id="pz-lu" aria-label="Alineación"></select>
-        <select id="pz-us" aria-label="Sistema de mi equipo" style="margin-top:6px"></select>
-        <p class="mut pzhint" id="pz-nh"></p>
-        <h4><i class="pzdot" style="--c:#1f6fe5"></i>Rival</h4>
-        <select id="pz-them" aria-label="Sistema del rival"></select>
-        <div class="pzrow2"><button type="button" id="pz-reset">Recolocar</button><button type="button" id="pz-clear">Vaciar campo</button></div>
-        <h4>Plantilla</h4>
-        <div class="pzpls" id="pz-pl"></div>
-        <p class="mut pzhint" id="pz-plh"></p>
-        <hr>
-        <h4>Guardar la jugada</h4>
-        <input id="pz-name" placeholder="Ej.: Salida de balón" maxlength="60" autocomplete="off">
-        <button type="button" id="pz-save" class="pzwide">Guardar en mi biblioteca</button>
-        <p class="mut pzhint">Toca una ficha para cambiar número, nombre, color o tamaño. Arrástrala para moverla.</p>
-      </aside>
+      <div class="pztray" id="pz-tray" role="group" aria-label="Añadir fichas"></div>
+      <div class="pzst" id="pzst"><svg id="pzsvg" role="img" aria-label="Pizarra táctica"></svg><div class="pzpop" id="pz-pop" hidden></div><p class="pzth" id="pz-th"></p></div>
     </div>
   </div>
 </section>
@@ -1212,9 +1343,9 @@ ol.live li.sec{padding:12px 0 6px 10px;margin:8px 0 4px;border-left:2px solid va
 
 <section class="pane" id="p-min">
   <div class="card">
-  <div class="row" style="justify-content:space-between;align-items:end;margin-bottom:6px"><h2>Minutos de la temporada</h2>
+  <div class="row khrow"><div class="kh"><h2 class="ey">Minutos de la temporada</h2><p class="kv" id="min-kv"></p></div>
     <div class="row"><label for="msort" style="margin:0">Ordenar</label><select id="msort" style="width:auto"><option value="desc">Más minutos</option><option value="asc">Menos minutos</option><option value="num">Dorsal</option></select></div></div>
-  <p class="mut" id="msub" style="margin-top:0"></p>
+  <p class="ks" id="msub"></p>
   <div class="scroll"><table class="mt" id="mtab"></table></div>
   </div>
   <div class="card" style="margin-top:16px">
@@ -1225,15 +1356,16 @@ ol.live li.sec{padding:12px 0 6px 10px;margin:8px 0 4px;border-left:2px solid va
 </section>
 <section class="pane" id="p-eq"><div class="grid">
   <div class="card">
-    <h2 style="margin-bottom:10px">Plantilla</h2>
-    <form class="inset" id="plf" style="margin-bottom:12px">
+    <div class="row khrow"><div class="kh"><h2 class="ey">Plantilla</h2><p class="kv" id="pl-kv"></p><p class="ks" id="pl-ks"></p></div>
+    <div class="pop"><button type="button" class="pri" data-pop aria-haspopup="dialog" aria-expanded="false">+ Añadir jugador</button><div class="popm panel right addpl" role="dialog" aria-label="Añadir jugador" hidden>
+    <form id="plf">
       <div class="fields" style="grid-template-columns:minmax(0,1fr) 70px 90px;margin-bottom:10px">
         <div><label for="pl-name">Nombre</label><input id="pl-name" placeholder="Nombre" autocomplete="off"></div>
         <div><label for="pl-num">Dorsal</label><input id="pl-num" inputmode="numeric"></div>
         <div><label for="pl-pos">Posición</label><select id="pl-pos"><option>POR</option><option>DEF</option><option selected>MED</option><option>DEL</option></select></div>
       </div>
       <button class="pri">Añadir jugador</button>
-    </form>
+    </form></div></div></div>
     <div id="players"></div>
   </div>
   <div class="card">
@@ -1588,7 +1720,7 @@ function sessions(){
    <div class="body">${(()=>{const D=(s.tasks||[]).filter(t=>t.ex&&(t.ex.draws||[]).length).map(t=>t.ex.draws[0]).slice(0,4);return D.length?`<div class="livefig">${D.map(x=>drawAnim(x)).join('')}</div>`:''})()}<ol>${(s.tasks||[]).map(t=>isSec(t)?`<li class="sec">${esc(t.sec)}</li>`:`<li><b>${esc(t.n)}</b>${t.m?` <small>· ${esc(t.m)} min</small>`:''}${t.d?`<br><small>${esc(t.d)}</small>`:''}</li>`).join('')}</ol>
    ${s.notes?`<p class="mut" style="margin:0 0 10px">${esc(s.notes)}</p>`:''}
    <p class="mut" style="margin:0 0 10px">${m?m+' min · ':''}${s.dur?esc(s.dur)+' min reales · ':''}${esc(RL[s.rate]||'')} (${esc(s.rate)}/5)${Array.isArray(s.att)&&PL.length?' · Faltaron: '+esc(PL.filter(p=>!s.att.includes(p.id)).map(p=>p.name).join(', ')||'nadie'):''}</p>
-   <div class="row"><button data-act="rep">Repetir hoy</button><button data-act="edit">Editar</button><button data-act="pdf">PDF</button><button class="ghost" data-act="del">Borrar</button></div></div></details>`}).join('')
+   <div class="row sact"><button data-act="rep">Repetir hoy</button><button data-act="edit">Editar</button><div class="pop"><button type="button" class="icon" data-pop aria-haspopup="menu" aria-expanded="false" aria-label="Más opciones de la sesión"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></button><div class="popm" role="menu" data-autoclose hidden><button type="button" role="menuitem" data-act="pdf">Descargar PDF</button><button type="button" role="menuitem" class="dang" data-act="del" data-keep>Borrar sesión</button></div></div></div></div></details>`}).join('')
    :`<p class="mut">${SES.length?'Nada coincide con la búsqueda.':'Aún no hay sesiones. Empieza la primera desde Inicio.'}</p>`;
   const AS=SES.filter(s=>Array.isArray(s.att));
   $('#attst').innerHTML=PL.length&&AS.length?plSorted().map(p=>{const c=AS.filter(s=>(s.created||0)>=(p.created||0)||!p.created),pc=c.length?Math.round(c.filter(s=>s.att.includes(p.id)).length/c.length*100):0;return{p,pc}}).sort((a,b)=>b.pc-a.pc).map(({p,pc})=>`<div class="b"><span>${esc(p.name)}</span><div class="bar"><i style="width:${pc}%"></i></div><span>${pc}%</span></div>`).join(''):'<p class="mut">Aparecerá cuando guardes sesiones con la lista pasada.</p>';
@@ -1596,7 +1728,16 @@ function sessions(){
   SES.filter(s=>pd(s.date)>=lim).forEach(s=>{const k=(s.title||'Sin tema').trim();tm[k]=(tm[k]||0)+((s.tasks||[]).reduce((a,t)=>a+num(t.m),0)||1)});
   const TE=Object.entries(tm).sort((a,b)=>b[1]-a[1]).slice(0,8),mx=Math.max(1,...TE.map(x=>x[1]));
   $('#temas').innerHTML=TE.length?TE.map(([k,v])=>`<div class="b"><span>${esc(k)}</span><div class="bar"><i style="width:${(v/mx*100).toFixed(1)}%"></i></div><span>${v}</span></div>`).join(''):'<p class="mut">Aparecerá cuando registres sesiones.</p>';
+  sesHeads(AS,TE);
 }
+function sesHeads(AS,TE){const lim=new Date();lim.setDate(lim.getDate()-30);const L30=SES.filter(s=>pd(s.date)>=lim),mm=L30.map(s=>(s.tasks||[]).reduce((a,t)=>a+num(t.m),0)).filter(Boolean),rr=L30.map(s=>+s.rate).filter(Boolean);
+  $('#ses-kv').innerHTML=`<b>${L30.length}</b><span>${L30.length===1?'sesión':'sesiones'} en los últimos 30 días</span>`;
+  $('#ses-ks').textContent=SES.length?[mm.length&&Math.round(mm.reduce((a,b)=>a+b,0)/mm.length)+"' de media",rr.length&&'valoración '+(rr.reduce((a,b)=>a+b,0)/rr.length).toLocaleString('es-ES',{maximumFractionDigits:1})+' / 5',SES.length+' en total'].filter(Boolean).join(' · '):'Empieza la primera desde Inicio.';
+  const P=PL.filter(p=>!p.inj),pc=P.map(p=>{const c=AS.filter(s=>(s.created||0)>=(p.created||0)||!p.created);return c.length?c.filter(s=>s.att.includes(p.id)).length/c.length*100:null}).filter(v=>v!==null),av=pc.length?Math.round(pc.reduce((a,b)=>a+b,0)/pc.length):null,lo=pc.filter(v=>v<75).length;
+  $('#att-kv').innerHTML=av===null?'<b>–</b><span>sin datos todavía</span>':`<b>${av}%</b><span>asistencia media</span>`;
+  $('#att-ks').textContent=av===null?'Marca quién viene al terminar cada entrenamiento.':lo?`${lo} ${lo===1?'jugador está':'jugadores están'} por debajo del 75%`:'Todos por encima del 75%';
+  $('#tm-kv').innerHTML=TE.length?`<b>${esc(TE[0][0])}</b>`:'<b>–</b>';
+  $('#tm-ks').textContent=TE.length?`El tema más trabajado · ${TE[0][1]} min en las últimas 8 semanas`:'Minutos por tema en las últimas 8 semanas.'}
 $('#q').oninput=sessions;
 $('#list').addEventListener('click',async e=>{
   const a=e.target.dataset.act;if(!a)return;const id=e.target.closest('details').dataset.id,s=SES.find(x=>x.id===id);if(!s)return;
@@ -1609,7 +1750,9 @@ $('#list').addEventListener('click',async e=>{
 
 /* players */
 function players(){
-  const ST=plStatsAll();
+  const ST=plStatsAll(),nI=PL.filter(p=>p.inj).length,aps=PL.map(p=>ST(p.id)).filter(z=>z.tot),am=aps.length?Math.round(aps.reduce((a,z)=>a+z.ap,0)/aps.length):null;
+  $('#pl-kv').innerHTML=`<b>${PL.length}</b><span>${PL.length===1?'jugador':'jugadores'}</span>`;
+  $('#pl-ks').textContent=PL.length?[nI?`${nI} ${nI===1?'lesionado':'lesionados'}`:'Nadie lesionado',am!==null&&`asistencia media ${am}%`].filter(Boolean).join(' · '):'Añade a tus jugadores para empezar.';
   $('#players').innerHTML=PL.length?plSorted().map(p=>{const z=ST(p.id);return `<div class="pl pl2" data-id="${esc(p.id)}"><span class="n">${esc(p.num)}</span><button type="button" class="pln" data-act="open"><b>${esc(p.name)}</b><small>${[z.tot?z.ap+'% asistencia':'',MS.length?z.min+"' jugados":'',p.g?p.g+(p.g>1?' goles':' gol'):''].filter(Boolean).join(' · ')||'Ver ficha'}</small></button><span class="pos">${esc(p.pos)}</span><label><input type="checkbox" data-act="inj" ${p.inj?'checked':''}> Lesión</label><button class="ghost" data-act="del" aria-label="Quitar a ${esc(p.name)}">×</button></div>`}).join(''):'<p class="mut">Añade a tus jugadores para pasar lista y montar la alineación.</p>';
 }
 $('#plf').onsubmit=async e=>{e.preventDefault();const name=$('#pl-name').value.trim();if(!name)return;if(!store){toast('Aún conectando');return}
@@ -1711,6 +1854,7 @@ function minutesTab(){
   let R=PL.map(p=>({p,t:S2.t[p.id]||0,pj:S2.pj[p.id]||0,cc:S2.cc[p.id]||0}));
   R.sort(sort==='num'?(a,b)=>num(a.p.num)-num(b.p.num):sort==='asc'?(a,b)=>a.t-b.t:(a,b)=>b.t-a.t);
   const mx=Math.max(1,...R.map(r=>r.t)),avg=R.length?R.reduce((a,r)=>a+r.t,0)/R.length:0;
+  $('#min-kv').innerHTML=n&&PL.length?`<b>${Math.round(avg)}'</b><span>de media por jugador${S2.pos?` · ${Math.round(avg/S2.pos*100)}% de lo posible`:''}</span>`:'<b>–</b><span>sin partidos todavía</span>';
   H('#mtab').h=n&&PL.length?'<tr><th>Jugador</th><th></th><th>Minutos</th><th>Convocado</th><th>Jugados</th><th>Media</th><th>% posible</th></tr>'+R.map(r=>`<tr class="${r.t<avg*.6?'low':''}"><td><button type="button" class="pfl" data-pf="${esc(r.p.id)}">${esc(r.p.num?r.p.num+'. ':'')}${esc(r.p.name)}</button>${r.p.inj?' <span class="inj">les.</span>':''}</td><td class="bar"><div><i style="width:${(r.t/mx*100).toFixed(1)}%"></i></div></td><td><b>${r.t}'</b></td><td>${r.cc}</td><td>${r.pj}</td><td>${r.pj?Math.round(r.t/r.pj)+"'":'–'}</td><td>${S2.pos?Math.round(r.t/S2.pos*100)+'%':'–'}</td></tr>`).join(''):'';
   const ML=[...MS].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
   H('#mxtab').h=ML.length&&PL.length?'<tr><th>Jugador</th>'+ML.map(m=>`<th><button type="button" data-d="${esc(m.id)}">${esc(pd(m.date).toLocaleDateString('es-ES',{day:'numeric',month:'numeric'}))}${m.rival?'<br>'+esc(m.rival.slice(0,10)):''}</button></th>`).join('')+'</tr>'+R.map(r=>'<tr><td>'+esc(r.p.name)+'</td>'+ML.map(m=>{const v=S2.per[m.id][r.p.id]||0,full=v>=m.parts*num(m.min);const nc=!S2.cvm[m.id].includes(r.p.id);return `<td class="${v?full?'full':'':'z'}">${v?v+"'":nc?'NC':'–'}</td>`}).join('')+'</tr>').join(''):'';
@@ -2110,7 +2254,7 @@ function library(){const q=$('#lq').value.trim().toLowerCase(),tags=[...new Set(
   if(LT&&!tags.includes(LT))LT='';
   $('#ltags').innerHTML=tags.length?`<button type="button" data-lt="" class="${LT?'':'on'}">Todos</button>`+tags.map(t=>`<button type="button" data-lt="${esc(t)}" class="${LT===t?'on':''}">${esc(t)}</button>`).join(''):'';
   const L=[...EX].filter(e=>exMatch(e,q)&&(!LT||(e.tags||[]).includes(LT))).sort((a,b)=>(b.updated||0)-(a.updated||0));
-  $('#lgrid').innerHTML=L.length?L.map(e=>exCard(e,`<button type="button" data-le="edit">Editar</button><button type="button" data-le="dup">Duplicar</button><button type="button" data-le="send">Enviar a la comunidad</button><button type="button" class="ghost" data-le="del">Borrar</button>`)).join('')
+  $('#lgrid').innerHTML=L.length?L.map(e=>exCard(e,`<button type="button" data-le="edit">Editar</button><div class="pop"><button type="button" class="icon" data-pop aria-haspopup="menu" aria-expanded="false" aria-label="Más opciones de ${esc(e.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></button><div class="popm up" role="menu" data-autoclose hidden><button type="button" role="menuitem" data-le="dup">Duplicar</button><button type="button" role="menuitem" data-le="send">Enviar a la comunidad</button><button type="button" role="menuitem" class="dang" data-le="del" data-keep>Borrar</button></div></div>`)).join('')
     :`<div class="card" style="grid-column:1/-1"><h3>${EX.length?'Nada coincide con la búsqueda':'Tu biblioteca está vacía'}</h3><p class="mut" style="margin:6px 0 12px">${EX.length?'Prueba con otra palabra o etiqueta.':'Guarda aquí los ejercicios que se te ocurran, con su dibujo. Luego los añades a cualquier entrenamiento con un toque.'}</p>${EX.length?'':'<button type="button" class="pri" data-lnew="1">Crear el primer ejercicio</button>'}</div>`}
 $('#lq').oninput=library;
 /* ===== Comunidad: catálogo de ejercicios generales ===== */
@@ -2206,7 +2350,8 @@ function pzUI(){const m=pzMod(),L=pzLu();
     :a[2]==='m'?svgI(`<g transform="${/goal|ladder/.test(a[0])?'scale(.85)':'scale(1.8)'}">${matSVG(a[0])}</g>`,'-5.5 -5.5 11 11')
     :a[2]==='a'?svgI('<rect x="-4" y="-3" width="8" height="6" rx=".8" fill="#ffd21f" fill-opacity=".3" stroke="#d4a500" stroke-width=".55" stroke-dasharray="1.2 .8"/>')
     :svgI('<path d="M-3.2 -2.2v-1.4h6.4v1.4M0 -3.6v7.2M-1.5 3.6h3" fill="none" stroke="currentColor" stroke-width=".75" stroke-linecap="round"/>');
-  H('#pz-tray').h=PZA.map(a=>a?`<button type="button" data-a="${a[0]}" aria-pressed="${PZ.tool==='add'&&PZ.add===a[0]}">${ic(a)}<span>${a[1]}</span></button>`:'<i></i>').join('');
+  const tb=a=>`<button type="button" data-a="${a[0]}" aria-pressed="${PZ.tool==='add'&&PZ.add===a[0]}">${ic(a)}<span>${a[1]}</span></button>`,PA=PZA.filter(Boolean),MT=PA.filter(a=>a[2]==='m'&&a[0]!=='ball'),cm=MT.find(a=>PZ.tool==='add'&&PZ.add===a[0]);
+  H('#pz-tray').h=PA.filter(a=>a[2]==='p').map(tb).join('')+'<i></i>'+tb(PA.find(a=>a[0]==='ball'))+`<div class="pop pzmat"><button type="button" class="pzmb" data-pop aria-haspopup="true" aria-expanded="false" aria-pressed="${!!cm}">${ic(cm||MT[0])}<span>${cm?cm[1]:'Material'}</span></button><div class="popm pzmatm" data-autoclose hidden>${MT.map(tb).join('')}</div></div><i></i>`+PA.filter(a=>a[2]==='a'||a[2]==='txt').map(tb).join('');
   const A=PZA.find(a=>a&&a[0]===PZ.add),pl=PZ.tool==='add'&&/^pl:/.test(PZ.add)?plName(PZ.add.slice(3)):null;
   $('#pz-th').innerHTML=PZ.tool==='add'?(pl?`Toca el campo para colocar a <b>${esc(pl.name)}</b>.`:PZ.add==='zone'?'Arrastra sobre el campo para marcar una <b>zona</b>.':A?`Toca el campo para añadir: <b>${A[1]}</b>. Puedes poner varios seguidos.`:''):PZ.tool==='mv'?'Toca una ficha para editarla · arrástrala para moverla · elige arriba qué añadir.':PZ.tool==='del'?'Toca lo que quieras quitar.':'Dibuja sobre el campo.';
   $$('#pz-mod [data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
@@ -2320,6 +2465,17 @@ $('#pz-full').onclick=()=>pzFull(!$('#pzw').classList.contains('full'));
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#pzw').classList.contains('full'))pzFull(false)});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(PZPLAY){pzStop();return}if(!$('#pz-pop').hidden){pzClose();return}if($('#pzw').classList.contains('full'))pzFull(false)});
 document.addEventListener('pointerdown',e=>{if(!$('#pz-pop').hidden&&!e.target.closest('#pz-pop,#pzsvg'))pzClose()},true);
+
+
+/* menús y paneles desplegables (.pop > [data-pop] + .popm) */
+function popClose(except){$$('.popm:not([hidden])').forEach(m=>{if(m===except)return;m.hidden=true;m.parentElement.querySelector('[data-pop]')?.setAttribute('aria-expanded','false')})}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-pop]');
+  if(t){const m=t.parentElement.querySelector('.popm');if(!m)return;const open=m.hidden;popClose(m);m.hidden=!open;t.setAttribute('aria-expanded',open);
+    if(open){m.classList.toggle('up',t.getBoundingClientRect().bottom>innerHeight*.62&&innerWidth>=700);const f=m.querySelector('input:not([type=checkbox]),select');if(f&&innerWidth>=700)setTimeout(()=>f.focus(),30)}return}
+  const m=e.target.closest('.popm');
+  if(m){const b=e.target.closest('button');if(b&&m.hasAttribute('data-autoclose')&&!b.hasAttribute('data-keep'))setTimeout(()=>popClose(),0);return}
+  popClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.popm:not([hidden])')){const m=$('.popm:not([hidden])');popClose();m.parentElement.querySelector('[data-pop]')?.focus()}});
 
 /* ===== ficha del jugador ===== */
 function plStatsAll(){const S2=seasonMins(),SS=sesSorted().filter(s=>Array.isArray(s.att)),MA=[...MS].sort((a,b)=>a.date.localeCompare(b.date));
