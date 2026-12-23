@@ -24,7 +24,7 @@ def rep(s, a, b):
 s = re.sub(r'<meta name="claude:search"[^>]*>\n?', '', src)
 s = rep(s, '<title>Míster</title>', '''<title>Míster</title>
 <meta name="description" content="La libreta del entrenador de fútbol: entrenamientos, biblioteca de ejercicios con dibujos, alineaciones, convocatorias y minutos de cada jugador.">
-<meta name="theme-color" content="#0e0e10">
+<meta name="theme-color" content="#0c6138">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -96,7 +96,7 @@ manifest = {
     "name": "Míster · libreta del entrenador", "short_name": "Míster",
     "description": "Entrenamientos, ejercicios con dibujos, alineaciones, convocatorias y minutos.",
     "lang": "es", "start_url": "./", "scope": "./", "display": "standalone",
-    "background_color": "#f6f6f4", "theme_color": "#0e0e10",
+    "background_color": "#0c6138", "theme_color": "#0c6138",
     "icons": [
         {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
         {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},

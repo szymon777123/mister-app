@@ -1,5 +1,5 @@
-// Service worker de Míster (lo genera build.py; 536daa4d25 cambia en cada versión).
-const C = 'mister-536daa4d25', LIVE = 'mister-live', TAG = 'mister-live';
+// Service worker de Míster (lo genera build.py; 18e983ea32 cambia en cada versión).
+const C = 'mister-18e983ea32', LIVE = 'mister-live', TAG = 'mister-live';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 
 self.addEventListener('install', e => {
